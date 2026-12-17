@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Globe, Menu, Sparkles, User, X } from 'lucide-react';
+import { ArrowRight, Mail, Menu, Phone, Sparkles, User, X } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 interface NavbarProps {
@@ -13,6 +13,7 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [logoError, setLogoError] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -34,9 +35,9 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
 
   const handleSpotlightAction = (menuId: string) => {
     setActiveMenu(null);
-    if (menuId === 'support') {
-      onOpenAi('Help me get started with Salesforce and Agentforce.');
-    } else if (menuId === 'products') {
+    if (menuId === 'contact') {
+      onOpenAi('How can I contact Global Ai Ayurrishi or book a demo?');
+    } else if (menuId === 'framework') {
       onOpenDemo();
     } else {
       onOpenTrial();
@@ -50,12 +51,38 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
     >
       <div className="navbar-inner">
         <div className="nav-left">
-          <a href="#top" aria-label={SITE_CONFIG.brand.name} style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}>
-            <img
-              src={SITE_CONFIG.brand.logoFull}
-              alt={SITE_CONFIG.brand.name}
-              style={{ height: 42, width: 'auto', display: 'block' }}
-            />
+          <a
+            href="#top"
+            aria-label={SITE_CONFIG.brand.name}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 10, flexShrink: 0 }}
+          >
+            {!logoError ? (
+              <img
+                src={SITE_CONFIG.brand.logoPath}
+                alt={SITE_CONFIG.brand.name}
+                onError={() => setLogoError(true)}
+                style={{ height: 44, width: 'auto', display: 'block', objectFit: 'contain' }}
+              />
+            ) : (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
+                <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <circle cx="20" cy="20" r="19" fill="url(#gaaGrad)" />
+                  <path
+                    d="M20 8C21.8 14.8 25.2 18.2 32 20C25.2 21.8 21.8 25.2 20 32C18.2 25.2 14.8 21.8 8 20C14.8 18.2 18.2 14.8 20 8Z"
+                    fill="#08E3CC"
+                  />
+                  <defs>
+                    <linearGradient id="gaaGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#022AC0" />
+                      <stop offset="1" stopColor="#0176D3" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <strong style={{ fontSize: 17, color: '#032d60', fontFamily: 'var(--font-display)' }}>
+                  {SITE_CONFIG.brand.name}
+                </strong>
+              </span>
+            )}
           </a>
 
           <ul className="nav-links">
@@ -76,35 +103,34 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
         </div>
 
         <div className="nav-right">
-          <button
-            type="button"
+          <a
+            href={`tel:${SITE_CONFIG.brand.phoneRaw}`}
             className="nav-contact-hide"
-            onClick={onOpenTrial}
             style={{
-              background: 'transparent',
-              border: 'none',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              fontSize: 13,
+              fontSize: 12.5,
               lineHeight: 1.3,
               color: '#032d60',
               padding: '2px 6px',
               whiteSpace: 'nowrap',
             }}
           >
-            <span style={{ textDecoration: 'underline', fontWeight: 600 }}>Contact Us</span>
-            <span style={{ fontWeight: 500 }}>{SITE_CONFIG.brand.phone}</span>
-          </button>
+            <span style={{ textDecoration: 'underline', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <Phone size={12} /> Contact Us
+            </span>
+            <span style={{ fontWeight: 600 }}>{SITE_CONFIG.brand.phone}</span>
+          </a>
 
-          <button
-            type="button"
+          <a
+            href={`mailto:${SITE_CONFIG.brand.email}`}
             className="icon-btn nav-contact-hide"
-            onClick={() => onOpenAi('Which global regions and languages does Salesforce support?')}
-            aria-label="Global Regions"
+            title={SITE_CONFIG.brand.email}
+            aria-label="Email Global Ai Ayurrishi"
           >
-            <Globe size={18} />
-          </button>
+            <Mail size={18} />
+          </a>
 
           <button
             type="button"
@@ -121,14 +147,14 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
               padding: '6px 8px',
               borderRadius: 6,
             }}
-            aria-label="Login"
+            aria-label="Book Session"
           >
             <User size={17} />
-            <span className="nav-contact-hide">Login</span>
+            <span className="nav-contact-hide">Founder Login</span>
           </button>
 
           <button type="button" className="btn btn-pill-green" onClick={onOpenTrial}>
-            Get started
+            Book ₹999 Session
           </button>
 
           <button
@@ -159,7 +185,7 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
                   marginBottom: 14,
                 }}
               >
-                Explore {currentMenu.label}
+                {SITE_CONFIG.brand.name} • {currentMenu.label}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
                 {currentMenu.items.map((item) => (
@@ -254,7 +280,7 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                onOpenAi(`Tell me about Salesforce ${menu.label}`);
+                onOpenAi(`Tell me about ${menu.label}`);
               }}
               style={{
                 padding: '10px 12px',
@@ -269,6 +295,9 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
               {menu.label}
             </button>
           ))}
+          <a href={`tel:${SITE_CONFIG.brand.phoneRaw}`} style={{ fontWeight: 700, color: '#0176d3', padding: '6px 12px' }}>
+            Call: {SITE_CONFIG.brand.phone}
+          </a>
         </div>
       )}
     </header>

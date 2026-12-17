@@ -30,41 +30,42 @@ interface AiAssistantWidgetProps {
 function generateSmartReply(query: string): Omit<ChatMessage, 'id' | 'role'> {
   const q = query.toLowerCase();
 
-  if (q.includes('price') || q.includes('pricing') || q.includes('roi') || q.includes('cost')) {
+  if (q.includes('price') || q.includes('pricing') || q.includes('999') || q.includes('kundali') || q.includes('saas') || q.includes('plan')) {
     return {
-      trace: 'Data 360 • Verified 2026 Pricing & ROI Model',
-      text: 'Plans start with Starter Suite ($25/user/mo), Pro Suite ($100/user/mo), and Enterprise AI Agents ($2 per autonomous conversation or unlimited seats). Teams typically recover ROI within 90 days via 83% ticket deflection.',
+      trace: 'Global Ai Ayurrishi • Plans & Pricing',
+      text: 'We offer 3 clear steps: (1) 1:1 Business Kundali 45-min founder audit at ₹999 one-time (includes AiWhatsAppMate lifetime bonus), (2) Plug-and-Play AI SaaS Suite at ₹10–20K/month (AiTelemate, AiWhatsAppAgent, Task Tracker, AI CRM), and (3) Full End-to-End Custom AI Automation (₹5–20 Lakh).',
       ctaType: 'trial',
     };
   }
 
-  if (q.includes('demo') || q.includes('book') || q.includes('walkthrough')) {
+  if (q.includes('contact') || q.includes('phone') || q.includes('email') || q.includes('call') && q.includes('number')) {
     return {
-      trace: 'Calendar API • Checked Enterprise Architect Slots',
-      text: 'I can launch our interactive 3-chapter product tour right now, or reserve a live walkthrough tailored to your company stack and team size.',
+      trace: 'Founder Desk • Direct Contact',
+      text: `You can reach ${SITE_CONFIG.brand.name} directly at +91 9310256515 or email Globalaiayurrishi@gmail.com. Want to book your ₹999 1:1 Business Kundali session right now?`,
+      ctaType: 'trial',
+    };
+  }
+
+  if (q.includes('task') || q.includes('tracker') || q.includes('employee') || q.includes('attendance') || q.includes('hr')) {
+    return {
+      trace: 'Daily Task AI-Tracker • HR & Ops',
+      text: 'Our Daily Task AI-Tracker tracks daily/weekly/monthly tasks, live screen activity, attendance clock-ins, breaks, and field geo-location (role-based privacy). AI automatically calls staff on pending tasks and sends instant WhatsApp alerts to managers!',
       ctaType: 'demo',
     };
   }
 
-  if (q.includes('lead') || q.includes('sales') || q.includes('qualify')) {
+  if (q.includes('whatsapp') || q.includes('voice') || q.includes('language') || q.includes('lead') || q.includes('crm') || q.includes('erp')) {
     return {
-      trace: 'Atlas Engine • Sales Qualification Flow',
-      text: 'Our Inbound SDR Agent engages visitors in < 2 seconds, enriches company size & tech stack via Data 360, scores ICP fit, and books qualified meetings directly onto rep calendars.',
-      ctaType: 'trial',
-    };
-  }
-
-  if (q.includes('security') || q.includes('trust') || q.includes('privacy') || q.includes('data')) {
-    return {
-      trace: 'Trust Layer • Compliance & PII Guardrails',
-      text: 'Every prompt passes through dynamic PII masking, toxicity scoring, and Zero Data Retention agreements — meaning your customer data never trains external foundation models.',
+      trace: 'Unified AI System • 32+ Languages',
+      text: 'Our AI Agents handle Calls (AiTelemate), WhatsApp (AiWhatsAppAgent — 98% open rate), and Email in 32+ Indian languages with <10s response time. They capture Meta/Google/Form leads, recover failed payments, and sync 1-click with SAP, Tally, Zoho, or Salesforce!',
+      ctaType: 'demo',
     };
   }
 
   return {
-    trace: 'Atlas Reasoning Engine • Grounded Response',
-    text: `Great question about "${query}". ${SITE_CONFIG.brand.name} combines unified Data 360 profiles, low-code Agent Studio guardrails, and CRM Flow execution so autonomous AI agents resolve real customer requests end to end. Want to test it in a free trial or interactive demo?`,
-    ctaType: 'demo',
+    trace: `${SITE_CONFIG.brand.name} • AI Autopilot`,
+    text: `Great question about "${query}". ${SITE_CONFIG.brand.name} stops 25%–35% monthly revenue leakage by connecting AI Calls, WhatsApp, Email, Lead Management, Daily Task AI-Tracker, and Human+AI CRM — with zero coding required. Call +91 9310256515 or email Globalaiayurrishi@gmail.com to get started!`,
+    ctaType: 'trial',
   };
 }
 
@@ -80,8 +81,8 @@ export function AiAssistantWidget({
     {
       id: 'welcome',
       role: 'assistant',
-      trace: 'Online • Grounded in Platform Docs',
-      text: `Hi! I'm ${SITE_CONFIG.brand.aiAssistantName}. Ask me about autonomous CRM agents, pricing & ROI, security, or how to customize this landing page for your company.`,
+      trace: `${SITE_CONFIG.brand.name} • Online`,
+      text: `Namaste! Welcome to ${SITE_CONFIG.brand.name}. Ask me about AI Calls + WhatsApp + Email, Daily Task AI-Tracker, Human+AI CRM, ₹999 Business Kundali, or reach us at +91 9310256515.`,
     },
   ]);
   const [input, setInput] = useState('');
@@ -92,43 +93,8 @@ export function AiAssistantWidget({
     const clean = text.trim();
     if (!clean) return;
 
-    const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
-      role: 'user',
-      text: clean,
-    };
-
-    setMessages((prev) => [...prev, userMsg]);
+    setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', text: clean }]);
     setTyping(true);
-
-    if (SITE_CONFIG.brand.aiApiEndpoint) {
-      try {
-        const res = await fetch(SITE_CONFIG.brand.aiApiEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: clean }),
-        });
-        if (res.ok) {
-          const data = (await res.json()) as { reply?: string };
-          const replyText = data.reply;
-          if (replyText) {
-            setMessages((prev) => [
-              ...prev,
-              {
-                id: `a-${Date.now()}`,
-                role: 'assistant',
-                trace: 'Connected Custom LLM Endpoint',
-                text: replyText,
-              },
-            ]);
-            setTyping(false);
-            return;
-          }
-        }
-      } catch {
-        // Fallback smoothly to built-in smart engine
-      }
-    }
 
     window.setTimeout(() => {
       const generated = generateSmartReply(clean);
@@ -141,7 +107,7 @@ export function AiAssistantWidget({
         },
       ]);
       setTyping(false);
-    }, 650);
+    }, 550);
   };
 
   useEffect(() => {
@@ -201,8 +167,8 @@ export function AiAssistantWidget({
           </div>
           <div>
             <div style={{ fontWeight: 700, fontSize: 14.5 }}>{SITE_CONFIG.brand.aiAssistantName}</div>
-            <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.8)' }}>
-              ● Autonomous Concierge Active
+            <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.82)' }}>
+              ● {SITE_CONFIG.brand.name} • +91 9310256515
             </div>
           </div>
         </div>
@@ -219,7 +185,7 @@ export function AiAssistantWidget({
                   id: 'welcome-reset',
                   role: 'assistant',
                   trace: 'Session Reset',
-                  text: `Conversation cleared. How can ${SITE_CONFIG.brand.aiAssistantName} help you today?`,
+                  text: `How can ${SITE_CONFIG.brand.name} automate your business today?`,
                 },
               ])
             }
@@ -255,14 +221,14 @@ export function AiAssistantWidget({
               {msg.text}
             </div>
             {msg.ctaType && (
-              <div style={{ marginTop: 10, display: 'flex', gap: 8 }}>
+              <div style={{ marginTop: 10 }}>
                 <button
                   type="button"
-                  className="btn btn-primary btn-sm"
+                  className="btn btn-pill-blue btn-sm"
                   style={{ fontSize: 12, padding: '6px 12px' }}
                   onClick={msg.ctaType === 'trial' ? onOpenTrial : onOpenDemo}
                 >
-                  {msg.ctaType === 'trial' ? 'Start Free Trial' : 'Launch Interactive Tour'}
+                  {msg.ctaType === 'trial' ? 'Book ₹999 Business Kundali' : 'View Live Modules'}
                   <ArrowRight size={13} />
                 </button>
               </div>
@@ -273,7 +239,7 @@ export function AiAssistantWidget({
         {typing && (
           <div className="agent-bubble-bot">
             <div style={{ fontSize: 11.5, color: '#0176d3', fontWeight: 600, marginBottom: 4 }}>
-              Reasoning with Data 360...
+              Ayurrishi AI is replying...
             </div>
             <div className="typing-dots">
               <span />
@@ -294,7 +260,7 @@ export function AiAssistantWidget({
           overflowX: 'auto',
         }}
       >
-        {['Pricing & ROI', 'Security & Trust', 'Book Demo'].map((q) => (
+        {['₹999 Kundali & Plans', 'Daily Task Tracker', 'Contact Details'].map((q) => (
           <button
             key={q}
             type="button"
@@ -312,7 +278,7 @@ export function AiAssistantWidget({
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Type your message..."
+          placeholder="Ask about AI Calls, WhatsApp, CRM, Pricing..."
           style={{
             flex: 1,
             border: '1px solid #d8e6f3',
@@ -324,7 +290,7 @@ export function AiAssistantWidget({
         />
         <button
           type="submit"
-          className="btn btn-primary btn-sm"
+          className="btn btn-pill-blue btn-sm"
           style={{ padding: '10px 14px', borderRadius: 10 }}
           disabled={typing}
         >
