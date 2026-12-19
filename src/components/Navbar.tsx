@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Mail, Menu, Phone, Sparkles, User, X } from 'lucide-react';
-import { SITE_CONFIG } from '../data/siteConfig';
+import { ArrowRight, ChevronDown, Mail, Menu, Phone, Search, Sparkles, X } from 'lucide-react';
+import { PageRoute, SITE_CONFIG } from '../data/siteConfig';
+import { ProductIcon } from './ProductIcon';
 
 interface NavbarProps {
-  onOpenTrial: () => void;
-  onOpenDemo: () => void;
+  route: PageRoute;
+  onNavigate: (path: string) => void;
+  onOpenInquiry: (productInterest?: string) => void;
   onOpenSearch: () => void;
   onOpenAi: (initialPrompt?: string) => void;
 }
 
-export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+export function Navbar({ route, onNavigate, onOpenInquiry, onOpenSearch, onOpenAi }: NavbarProps) {
+  const [productsMenuOpen, setProductsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
@@ -19,7 +21,7 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
     const onScroll = () => setScrolled(window.scrollY > 12);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setActiveMenu(null);
+        setProductsMenuOpen(false);
         setMobileOpen(false);
       }
     };
@@ -31,74 +33,94 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
     };
   }, []);
 
-  const currentMenu = SITE_CONFIG.navMenus.find((m) => m.id === activeMenu);
-
-  const handleSpotlightAction = (menuId: string) => {
-    setActiveMenu(null);
-    if (menuId === 'contact') {
-      onOpenAi('How can I contact Global Ai Ayurrishi or book a demo?');
-    } else if (menuId === 'framework') {
-      onOpenDemo();
-    } else {
-      onOpenTrial();
-    }
+  const go = (path: string) => {
+    setProductsMenuOpen(false);
+    setMobileOpen(false);
+    onNavigate(path);
   };
 
   return (
     <header
       className={`navbar-wrap ${scrolled ? 'scrolled' : ''}`}
-      onMouseLeave={() => setActiveMenu(null)}
+      onMouseLeave={() => setProductsMenuOpen(false)}
     >
       <div className="navbar-inner">
         <div className="nav-left">
-          <a
-            href="#top"
+          <button
+            type="button"
+            className="brand-logo-btn"
+            onClick={() => go('/')}
             aria-label={SITE_CONFIG.brand.name}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 10, flexShrink: 0 }}
           >
             {!logoError ? (
               <img
                 src={SITE_CONFIG.brand.logoPath}
                 alt={SITE_CONFIG.brand.name}
                 onError={() => setLogoError(true)}
-                style={{ height: 44, width: 'auto', display: 'block', objectFit: 'contain' }}
+                style={{ height: 42, width: 'auto', display: 'block', objectFit: 'contain' }}
               />
             ) : (
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-                <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                  <circle cx="20" cy="20" r="19" fill="url(#gaaGrad)" />
-                  <path
-                    d="M20 8C21.8 14.8 25.2 18.2 32 20C25.2 21.8 21.8 25.2 20 32C18.2 25.2 14.8 21.8 8 20C14.8 18.2 18.2 14.8 20 8Z"
-                    fill="#08E3CC"
-                  />
-                  <defs>
-                    <linearGradient id="gaaGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#022AC0" />
-                      <stop offset="1" stopColor="#0176D3" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-                <strong style={{ fontSize: 17, color: '#032d60', fontFamily: 'var(--font-display)' }}>
-                  {SITE_CONFIG.brand.name}
-                </strong>
-              </span>
+              <strong style={{ fontSize: 17, color: '#032d60', fontFamily: 'var(--font-display)' }}>
+                {SITE_CONFIG.brand.name}
+              </strong>
             )}
-          </a>
+          </button>
 
           <ul className="nav-links">
-            {SITE_CONFIG.navMenus.map((menu) => (
-              <li key={menu.id}>
-                <button
-                  type="button"
-                  className={`nav-item-btn ${activeMenu === menu.id ? 'active' : ''}`}
-                  onMouseEnter={() => setActiveMenu(menu.id)}
-                  onClick={() => setActiveMenu(activeMenu === menu.id ? null : menu.id)}
-                  aria-expanded={activeMenu === menu.id}
-                >
-                  {menu.label}
-                </button>
-              </li>
-            ))}
+            <li>
+              <button
+                type="button"
+                className={`nav-item-btn ${route.page === 'home' ? 'active' : ''}`}
+                onClick={() => go('/')}
+              >
+                Home
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                className={`nav-item-btn ${
+                  route.page === 'products' || route.page === 'product' || productsMenuOpen
+                    ? 'active'
+                    : ''
+                }`}
+                onMouseEnter={() => setProductsMenuOpen(true)}
+                onClick={() => go('/products')}
+                aria-expanded={productsMenuOpen}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+              >
+                Products <ChevronDown size={15} />
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                className={`nav-item-btn ${
+                  route.page === 'product' && route.slug === 'leadclose-ai' ? 'active' : ''
+                }`}
+                onClick={() => go('/products/leadclose-ai')}
+              >
+                LeadClose AI
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                className={`nav-item-btn ${route.page === 'about' ? 'active' : ''}`}
+                onClick={() => go('/about')}
+              >
+                About
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                className={`nav-item-btn ${route.page === 'contact' ? 'active' : ''}`}
+                onClick={() => go('/contact')}
+              >
+                Contact
+              </button>
+            </li>
           </ul>
         </div>
 
@@ -109,19 +131,30 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
             style={{
               display: 'flex',
               flexDirection: 'column',
-              alignItems: 'center',
+              alignItems: 'flex-end',
               fontSize: 12.5,
-              lineHeight: 1.3,
+              lineHeight: 1.25,
               color: '#032d60',
-              padding: '2px 6px',
+              textDecoration: 'none',
+              padding: '2px 4px',
               whiteSpace: 'nowrap',
             }}
           >
-            <span style={{ textDecoration: 'underline', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <Phone size={12} /> Contact Us
+            <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4, color: '#0176d3' }}>
+              <Phone size={12} /> Call Us
             </span>
-            <span style={{ fontWeight: 600 }}>{SITE_CONFIG.brand.phone}</span>
+            <span style={{ fontWeight: 700 }}>{SITE_CONFIG.brand.phone}</span>
           </a>
+
+          <button
+            type="button"
+            className="icon-btn nav-contact-hide"
+            onClick={onOpenSearch}
+            title="Search products (Ctrl+K)"
+            aria-label="Search products"
+          >
+            <Search size={18} />
+          </button>
 
           <a
             href={`mailto:${SITE_CONFIG.brand.email}`}
@@ -134,27 +167,10 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
 
           <button
             type="button"
-            onClick={onOpenTrial}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              color: '#032d60',
-              fontWeight: 700,
-              fontSize: 14.5,
-              padding: '6px 8px',
-              borderRadius: 6,
-            }}
-            aria-label="Book Session"
+            className="btn btn-pill-green"
+            onClick={() => onOpenInquiry('General Consultation')}
           >
-            <User size={17} />
-            <span className="nav-contact-hide">Founder Login</span>
-          </button>
-
-          <button type="button" className="btn btn-pill-green" onClick={onOpenTrial}>
-            Book ₹999 Session
+            Book Consultation
           </button>
 
           <button
@@ -163,16 +179,16 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
       </div>
 
-      {currentMenu && (
+      {productsMenuOpen && (
         <div className="mega-menu-panel">
           <div
             className="container"
-            style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: 32 }}
+            style={{ display: 'grid', gridTemplateColumns: '1.55fr 1fr', gap: 32 }}
           >
             <div>
               <div
@@ -185,33 +201,41 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
                   marginBottom: 14,
                 }}
               >
-                {SITE_CONFIG.brand.name} • {currentMenu.label}
+                Our 5 AI Products • Click any product to read full details
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
-                {currentMenu.items.map((item) => (
+                {SITE_CONFIG.products.map((product) => (
                   <button
-                    key={item.title}
+                    key={product.id}
                     type="button"
-                    onClick={() => {
-                      setActiveMenu(null);
-                      onOpenAi(`Tell me more about ${item.title}`);
-                    }}
-                    style={{
-                      textAlign: 'left',
-                      padding: '12px 14px',
-                      borderRadius: 12,
-                      border: '1px solid #eef4fa',
-                      background: '#f8fbff',
-                    }}
+                    onClick={() => go(`/products/${product.slug}`)}
+                    className="mega-product-tile"
                   >
-                    <strong style={{ color: '#032d60', fontSize: 14.5, display: 'block' }}>
-                      {item.title}
-                    </strong>
-                    <span style={{ fontSize: 13, color: '#536275', marginTop: 3, display: 'block' }}>
-                      {item.desc}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <ProductIcon name={product.iconKey} variant="light" size="sm" />
+                      <strong style={{ color: '#032d60', fontSize: 14.5 }}>{product.name}</strong>
+                      {product.isFlagship && (
+                        <span className="flagship-mini-badge">FLAGSHIP</span>
+                      )}
+                    </div>
+                    <span style={{ fontSize: 12.5, color: '#536275', marginTop: 4, display: 'block' }}>
+                      {product.tagline}
                     </span>
                   </button>
                 ))}
+                <button
+                  type="button"
+                  onClick={() => go('/products')}
+                  className="mega-product-tile"
+                  style={{ background: '#eaf5fe', borderColor: '#b9dcfa' }}
+                >
+                  <strong style={{ color: '#0176d3', fontSize: 14.5, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    View All 5 Products <ArrowRight size={15} />
+                  </strong>
+                  <span style={{ fontSize: 12.5, color: '#3b5675', marginTop: 4, display: 'block' }}>
+                    Compare every module side-by-side in one overview.
+                  </span>
+                </button>
               </div>
             </div>
 
@@ -240,62 +264,76 @@ export function Navbar({ onOpenTrial, onOpenDemo, onOpenAi }: NavbarProps) {
                   }}
                 >
                   <Sparkles size={12} />
-                  {currentMenu.spotlight.badge}
+                  FLAGSHIP SPOTLIGHT
                 </span>
-                <h3 style={{ color: '#fff', fontSize: 21, marginTop: 14, marginBottom: 10 }}>
-                  {currentMenu.spotlight.title}
+                <h3 style={{ color: '#fff', fontSize: 22, marginTop: 14, marginBottom: 10 }}>
+                  LeadClose AI
                 </h3>
-                <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: 14, margin: 0 }}>
-                  {currentMenu.spotlight.desc}
+                <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: 14, margin: 0 }}>
+                  Meta Ads + Razorpay + WhatsApp Automation + AI Owner WhatsApp Updates + AI Customer
+                  WhatsApp Closer + AI Dead-Lead Recovery Calling.
                 </p>
               </div>
-              <button
-                type="button"
-                className="btn btn-pill-white btn-sm"
-                style={{ alignSelf: 'flex-start', marginTop: 18 }}
-                onClick={() => handleSpotlightAction(currentMenu.id)}
-              >
-                {currentMenu.spotlight.cta}
-                <ArrowRight size={15} />
-              </button>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
+                <button
+                  type="button"
+                  className="btn btn-pill-white btn-sm"
+                  onClick={() => go('/products/leadclose-ai')}
+                >
+                  Explore LeadClose AI <ArrowRight size={15} />
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-pill-glass btn-sm"
+                  onClick={() => {
+                    setProductsMenuOpen(false);
+                    onOpenAi('Explain LeadClose AI in detail.');
+                  }}
+                >
+                  Ask AI
+                </button>
+              </div>
             </div>
           </div>
         </div>
       )}
 
       {mobileOpen && (
-        <div
-          style={{
-            background: '#fff',
-            borderTop: '1px solid #d8e6f3',
-            padding: '16px 24px 24px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 10,
-          }}
-        >
-          {SITE_CONFIG.navMenus.map((menu) => (
-            <button
-              key={menu.id}
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenAi(`Tell me about ${menu.label}`);
-              }}
-              style={{
-                padding: '10px 12px',
-                fontWeight: 700,
-                color: '#032d60',
-                borderRadius: 8,
-                background: '#f4f9fe',
-                border: 'none',
-                textAlign: 'left',
-              }}
-            >
-              {menu.label}
+        <div className="mobile-drawer">
+          <button type="button" className="mobile-nav-link" onClick={() => go('/')}>
+            Home
+          </button>
+          <button type="button" className="mobile-nav-link" onClick={() => go('/products')}>
+            All 5 Products
+          </button>
+          <div className="mobile-subproducts">
+            {SITE_CONFIG.products.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                className="mobile-sub-link"
+                onClick={() => go(`/products/${p.slug}`)}
+              >
+                {p.name} {p.isFlagship ? '• Flagship' : ''}
+              </button>
+            ))}
+          </div>
+          <button type="button" className="mobile-nav-link" onClick={() => go('/about')}>
+            About Us
+          </button>
+          <button type="button" className="mobile-nav-link" onClick={() => go('/contact')}>
+            Contact &amp; Consultation
+          </button>
+          <div className="mobile-legal-row">
+            <button type="button" className="inline-link-btn" onClick={() => go('/privacy-policy')}>
+              Privacy Policy
             </button>
-          ))}
-          <a href={`tel:${SITE_CONFIG.brand.phoneRaw}`} style={{ fontWeight: 700, color: '#0176d3', padding: '6px 12px' }}>
+            <span>•</span>
+            <button type="button" className="inline-link-btn" onClick={() => go('/terms-and-conditions')}>
+              Terms &amp; Conditions
+            </button>
+          </div>
+          <a href={`tel:${SITE_CONFIG.brand.phoneRaw}`} style={{ fontWeight: 700, color: '#0176d3', padding: '6px 4px', textDecoration: 'none' }}>
             Call: {SITE_CONFIG.brand.phone}
           </a>
         </div>

@@ -1,27 +1,54 @@
-export interface DemoTourItem {
-  id: string;
-  product: string;
-  headline: string;
-  badge: string;
-  summary: string;
-  metrics: { label: string; value: string }[];
-  steps: { title: string; detail: string }[];
-  icon: string;
+export interface ProductStep {
+  title: string;
+  detail: string;
 }
 
-export interface PlatformLayer {
-  id: string;
-  shortLabel: string;
-  eyebrow: string;
+export interface ProductCapability {
   title: string;
   desc: string;
-  cta: string;
-  icon: string;
+}
+
+export interface ProductItem {
+  id: string;
+  slug: string;
+  name: string;
+  shortLabel: string;
+  badge: string;
+  isFlagship?: boolean;
+  tagline: string;
+  headline: string;
+  summary: string;
+  description: string;
+  ctaLabel: string;
+  iconKey: 'target' | 'headphones' | 'clipboard' | 'trending' | 'network';
   gradient: string;
   highlights: string[];
+  metrics: { label: string; value: string }[];
+  steps: ProductStep[];
+  capabilities: ProductCapability[];
+  integrations: string[];
+  idealFor: string[];
   visualTitle: string;
   visualRows: { label: string; value: string; status: string }[];
 }
+
+export type PageRoute =
+  | { page: 'home' }
+  | { page: 'products' }
+  | { page: 'product'; slug: string }
+  | { page: 'about' }
+  | { page: 'contact'; productInterest?: string }
+  | { page: 'privacy' }
+  | { page: 'terms' };
+
+export const TURNOVER_OPTIONS = [
+  'Under ₹50 Lakh',
+  '₹50 Lakh – ₹2 Crore',
+  '₹2 Crore – ₹10 Crore',
+  '₹10 Crore – ₹50 Crore',
+  '₹50 Crore – ₹250 Crore',
+  '₹250 Crore+',
+] as const;
 
 export const SITE_CONFIG = {
   brand: {
@@ -30,378 +57,361 @@ export const SITE_CONFIG = {
     logoPath: '/global-ai-ayurrishi-logo.jpg',
     phone: '+91 9310256515',
     phoneRaw: '9310256515',
+    whatsappUrl: 'https://wa.me/919310256515',
     email: 'Globalaiayurrishi@gmail.com',
     aiAssistantName: 'Ayurrishi AI',
-    aiApiEndpoint: '',
+    location: 'Serving India & Global Businesses Worldwide',
+    hours: 'Mon – Sat • 9:30 AM – 7:30 PM IST',
+    // Deployed Google Apps Script Web App URL (overridable via VITE_GOOGLE_SHEET_WEBHOOK_URL)
+    googleSheetWebhookUrl:
+      (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+        ?.VITE_GOOGLE_SHEET_WEBHOOK_URL ||
+      'https://script.google.com/macros/s/AKfycbwC16snt9dj4dHsabSDr4QF5s9b4N10e8fB6bXqxaxwk0bsrzLdBA_klpzOGfpOAaHGjw/exec',
   },
-
-  navMenus: [
-    {
-      id: 'products',
-      label: 'Products',
-      items: [
-        { title: 'AI Calls + WhatsApp + Email', desc: 'Unified customer conversations in 32+ Indian languages with <10s response.' },
-        { title: 'AI Automated Lead Management', desc: 'Capture Meta, Google, Form & Call leads with instant qualification & payment recovery.' },
-        { title: 'Daily Task AI-Tracker', desc: 'Employee attendance, screen activity, geo-location, AI follow-up calls & WhatsApp alerts.' },
-        { title: 'Human + AI CRM Command Center', desc: 'AI qualifies thousands of leads and hands high-intent prospects to your sales reps.' },
-        { title: 'AiTelemate & AiWhatsAppAgent', desc: 'Plug-and-play AI voice & WhatsApp agents syncing live with your CRM/ERP.' },
-        { title: 'One-Click ERP / CRM Sync', desc: 'Bi-directional sync with SAP, Tally, Zoho, and Salesforce.' },
-      ],
-      spotlight: {
-        badge: 'AI BUSINESS AUTOPILOT',
-        title: 'Put your business on AI autopilot',
-        desc: 'End daily firefighting, align staff execution, and stop 25%–35% monthly revenue leakage.',
-        cta: 'Book 1:1 Business Kundali (₹999)',
-      },
-    },
-    {
-      id: 'framework',
-      label: '5-Dept Framework',
-      items: [
-        { title: '01 • Marketing', desc: 'Captures inbound leads automatically from Meta, Google, and web forms.' },
-        { title: '02 • Sales', desc: 'Instant AI qualification calls, scoring, and warm human handoffs.' },
-        { title: '03 • Production', desc: 'Automated delivery milestones and zero manual status chasing.' },
-        { title: '04 • Operations & HR', desc: 'Daily check-ins, ERP sync, geo-location attendance & task accountability.' },
-      ],
-      spotlight: {
-        badge: 'CLOSED-LOOP EXECUTION',
-        title: 'One Operating Rhythm Across Teams',
-        desc: 'Lead Captured -> AI Qualifies -> Team Executes -> Outcome Logged.',
-        cta: 'Explore live workflows',
-      },
-    },
-    {
-      id: 'plans',
-      label: 'Plans & Pricing',
-      items: [
-        { title: '1:1 Business Kundali (₹999)', desc: '45-min founder audit, 5-Dept roadmap, ROI audit + AiWhatsAppMate bonus.' },
-        { title: 'Plug-and-Play SaaS (₹10–20K/mo)', desc: 'AiTelemate, AiWhatsAppAgent, Task Tracker, AI CRM & Lead Management.' },
-        { title: 'Full Custom AI Automation', desc: 'End-to-end ERP/CRM integration, custom bots & dedicated engineering.' },
-      ],
-      spotlight: {
-        badge: 'SAVE 90% TODAY',
-        title: 'Start with a ₹999 Business Kundali',
-        desc: 'Pinpoint revenue leakage, margin pressure, and get a 100% actionable automation roadmap.',
-        cta: 'Book 1:1 Session',
-      },
-    },
-    {
-      id: 'outcomes',
-      label: 'Outcomes',
-      items: [
-        { title: '32+ Indian Languages', desc: 'Serve pan-India and global buyers fluently via voice and WhatsApp.' },
-        { title: '<10s First Response', desc: 'Never lose the 60% of B2B inquiries that die after day 2.' },
-        { title: '98% WhatsApp Opens', desc: 'Instant alerts, payment reminders, and daily founder summaries.' },
-        { title: '3x Conversion Uplift', desc: 'Focus human closers strictly on qualified, high-intent buyers.' },
-      ],
-      spotlight: {
-        badge: 'PROVEN IMPACT',
-        title: 'From 60+ hrs firefighting to AI Autopilot',
-        desc: 'Owner handles exceptions only while capacity scales digitally 24/7.',
-        cta: 'Calculate your ROI',
-      },
-    },
-    {
-      id: 'contact',
-      label: 'Contact',
-      items: [
-        { title: 'Call +91 9310256515', desc: 'Speak directly with the Global Ai Ayurrishi solutions team.' },
-        { title: 'Globalaiayurrishi@gmail.com', desc: 'Send your workflow requirements or request a custom enterprise quote.' },
-        { title: '1:1 Business Kundali Session', desc: '45-minute deep-dive audit for MSME & mid-size founders.' },
-      ],
-      spotlight: {
-        badge: 'DIRECT FOUNDER DESK',
-        title: 'Talk to Global Ai Ayurrishi',
-        desc: 'Call 9310256515 or chat with Ayurrishi AI right now for instant setup guidance.',
-        cta: 'Book Free Demo',
-      },
-    },
-  ],
 
   hero: {
     headlineTop: 'Put your business on',
     headlineHighlight: 'AI Autopilot',
     subtitle:
-      'Growing sales, tight margins? End daily firefighting, align staff execution, and stop 25%–35% monthly revenue leakage with Global Ai Ayurrishi — zero coding required.',
-    primaryCta: 'Book 1:1 Business Kundali (₹999)',
-    secondaryCta: 'Watch product demos',
+      'Unify Meta Ads, Razorpay, WhatsApp AI Agents, Dead-Lead AI Calling Recovery, CRM, and Team Accountability into one trusted operating system — built for ambitious businesses with zero coding required.',
+    primaryCta: 'Request Free Consultation',
+    secondaryCta: 'Explore All 5 Products',
   },
 
-  demoTours: [
+  products: [
     {
-      id: 'unified-comms',
-      product: 'Calls + WhatsApp + Email',
-      headline: 'One connected AI system that responds in <10s across 32+ Indian languages.',
-      badge: 'UNIFIED CONVERSATIONS',
+      id: 'leadclose-ai',
+      slug: 'leadclose-ai',
+      name: 'LeadClose AI',
+      shortLabel: 'LeadClose AI',
+      badge: 'FLAGSHIP REVENUE ENGINE',
+      isFlagship: true,
+      tagline: 'Lead Management + Meta + Razorpay + WhatsApp AI + AI Calling Recovery',
+      headline: 'End-to-end AI Lead Management that captures, chats, recovers failed leads & closes payments.',
       summary:
-        'Answer inbound calls, reply on WhatsApp (98% open rate), and triage emails 24/7 — qualifying every lead and syncing CRM automatically.',
+        'Our flagship revenue system connects Meta Lead Ads, Razorpay payments, WhatsApp Messaging, an AI Owner Assistant on WhatsApp, an AI Customer WhatsApp Payment Agent, and an AI Recovery Calling Agent for dead or failed leads.',
+      description:
+        'LeadClose AI turns every ad click into a tracked revenue journey. Leads from Meta (Facebook & Instagram), Google, and website forms enter one live pipeline where our Customer AI WhatsApp Agent engages instantly and guides buyers straight to Razorpay payment completion. If a lead goes cold, drops off, or a payment fails, our AI Calling Agent automatically calls the prospect back to answer questions and complete the payment. Meanwhile, the AI Owner WhatsApp Assistant delivers live sales, lead counts, recovery status, and revenue alerts directly to the founder on WhatsApp.',
+      ctaLabel: 'Explore LeadClose AI',
+      iconKey: 'target',
+      gradient: 'linear-gradient(135deg, #001c80 0%, #0333b8 55%, #0663e8 100%)',
+      highlights: [
+        'Meta + Razorpay + WhatsApp',
+        'AI Owner WhatsApp Updates',
+        'AI Dead-Lead Recovery Calls',
+      ],
       metrics: [
-        { label: 'Indian Languages', value: '32+' },
+        { label: 'Lead Response Time', value: '<10s' },
+        { label: 'WhatsApp Open Rate', value: '98%' },
+        { label: 'Failed Lead Recovery', value: 'AI Auto-Call' },
+        { label: 'Owner Sales Briefing', value: 'WhatsApp' },
+      ],
+      steps: [
+        {
+          title: '1. Meta & Inbound Lead Capture',
+          detail:
+            'Every inquiry from Meta (Facebook & Instagram) Lead Ads, Google Ads, and website forms lands instantly in LeadClose AI with zero manual spreadsheets.',
+        },
+        {
+          title: '2. AI Customer WhatsApp Payment Agent',
+          detail:
+            'Greets customers in seconds on WhatsApp, handles product questions naturally, shares personalized Razorpay payment links, and confirms successful payments automatically.',
+        },
+        {
+          title: '3. Razorpay Live Payment Sync',
+          detail:
+            'Tracks successful, pending, and failed transactions in real time. Confirmed buyers immediately receive welcome messages, receipts, and onboarding steps.',
+        },
+        {
+          title: '4. AI Dead-Lead & Failed-Payment Calling',
+          detail:
+            'When a lead stops replying, turns cold, or a payment fails, LeadClose AI automatically triggers a polite human-like AI voice call to follow up, resolve doubts, and recover the payment.',
+        },
+        {
+          title: '5. AI Owner WhatsApp Assistant',
+          detail:
+            'Founders get instant WhatsApp summaries and can ask anytime for today’s sales, new leads, recovered payments, pending follow-ups, and campaign performance.',
+        },
+        {
+          title: '6. One-Click CRM & Pipeline Visibility',
+          detail:
+            'Every chat, call recording, payment state, and recovery attempt is logged automatically inside your pipeline and ready to sync with your existing ERP.',
+        },
+      ],
+      capabilities: [
+        {
+          title: 'Meta Ads Instant Sync',
+          desc: 'Zero-delay ingestion of Facebook & Instagram lead forms with full campaign and ad-set attribution.',
+        },
+        {
+          title: 'AI Owner Assistant (WhatsApp)',
+          desc: 'Private WhatsApp briefing bot that tells owners live sales numbers, hot leads, failed payments, and daily reports.',
+        },
+        {
+          title: 'AI Customer WhatsApp Closer',
+          desc: 'Two-way multilingual WhatsApp conversations designed to answer objections and close Razorpay payments.',
+        },
+        {
+          title: 'AI Recovery Calling Agent',
+          desc: 'Automatically dials dead, dropped, or payment-failed leads to re-engage and push checkout links back on WhatsApp.',
+        },
+        {
+          title: 'Razorpay Payment Automation',
+          desc: 'Automated payment link delivery, instant status webhooks, receipt triggers, and failed-payment retries.',
+        },
+        {
+          title: 'Smart Follow-Up Cadences',
+          desc: 'Coordinated WhatsApp, Call, and Email sequences that ensure no high-intent prospect is ever forgotten.',
+        },
+      ],
+      integrations: ['Meta Lead Ads', 'Razorpay', 'WhatsApp Business API', 'AI Voice Telephony', 'Google Ads', 'CRM & Webhooks'],
+      idealFor: ['D2C & E-Commerce Brands', 'Coaches & EdTech', 'Clinics & Healthcare', 'Real Estate & B2B Sales', 'High-Volume Ad Spenders'],
+      visualTitle: 'LeadClose AI • Live Revenue Command',
+      visualRows: [
+        { label: 'Meta Ads Inbound', value: 'Captured & routed in <3 seconds', status: 'Synced' },
+        { label: 'AI Customer WhatsApp', value: 'Answering & sending Razorpay link', status: 'Closing' },
+        { label: 'AI Recovery Calling', value: 'Auto-calling failed & dead leads', status: 'Recovering' },
+        { label: 'AI Owner WhatsApp', value: 'Live sales & payment alerts sent', status: 'Reported' },
+      ],
+    },
+    {
+      id: 'voxdesk-ai',
+      slug: 'voxdesk-ai',
+      name: 'VoxDesk AI',
+      shortLabel: 'VoxDesk AI',
+      badge: 'OMNICHANNEL AI CONVERSATIONS',
+      tagline: 'AI Voice Calls, WhatsApp & Email in 32+ Global & Indian Languages',
+      headline: 'One connected AI conversation desk that responds in under 10 seconds across voice, WhatsApp & email.',
+      summary:
+        'Handle inbound enquiries, outbound qualification calls, appointment scheduling, WhatsApp replies, and email triage 24/7 in 32+ global & Indian languages.',
+      description:
+        'VoxDesk AI eliminates missed calls and slow replies forever. Whether a prospect calls your office, messages on WhatsApp, or sends an email enquiry, VoxDesk AI responds naturally in the customer’s preferred language, qualifies requirements, schedules demos or consultations, and logs every transcript cleanly into your CRM.',
+      ctaLabel: 'Explore VoxDesk AI',
+      iconKey: 'headphones',
+      gradient: 'linear-gradient(135deg, #091878 0%, #162bb0 60%, #1e42cf 100%)',
+      highlights: ['32+ Global & Indian Languages', '<10s Response Time', '24/7 Inbound & Outbound'],
+      metrics: [
+        { label: 'Supported Languages', value: '32+' },
         { label: 'First Response', value: '<10s' },
-        { label: 'Message Opens', value: '98%' },
+        { label: 'Availability', value: '24/7' },
         { label: 'Conversion Uplift', value: '3x' },
       ],
       steps: [
-        { title: 'AI Voice Calls (AiTelemate)', detail: 'Answers inbound enquiries, qualifies budget & timeline, books appointments 24/7.' },
-        { title: 'WhatsApp Agent (AiWhatsAppAgent)', detail: 'Responds instantly, runs automated follow-ups, and delivers daily founder summaries.' },
-        { title: 'Email Triage & Triggers', detail: 'Reads enquiries, drafts contextual replies, and logs every activity to CRM.' },
+        {
+          title: '1. Multilingual AI Voice Desk',
+          detail: 'Answers inbound calls immediately, qualifies budget, intent, and timeline, and books confirmed slots without hold music.',
+        },
+        {
+          title: '2. Unified WhatsApp Messaging',
+          detail: 'Continues voice conversations on WhatsApp with brochures, confirmations, reminders, and rich interactive replies.',
+        },
+        {
+          title: '3. Intelligent Email Triage',
+          detail: 'Reads incoming business emails, categorizes urgency, drafts contextual responses, and logs thread summaries.',
+        },
       ],
-      icon: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/06/icon-service.svg',
+      capabilities: [
+        { title: 'Natural Multilingual Voice AI', desc: 'Speaks Hindi, English, Hinglish, and 30+ regional languages with human-like pacing.' },
+        { title: 'Smart Appointment Booking', desc: 'Books consultations directly into your team’s calendar with automated WhatsApp reminders.' },
+        { title: 'Instant Transcript & Summary', desc: 'Every call and chat generates a concise bulleted summary pushed straight to CRM.' },
+        { title: 'Warm Human Escalation', desc: 'Transfers VIP or complex inquiries smoothly to a live team member with full context.' },
+      ],
+      integrations: ['SIP / Telephony', 'WhatsApp Business API', 'Gmail & SMTP', 'Google Calendar', 'DealFlow CRM'],
+      idealFor: ['Hospitals & Clinics', 'Service Businesses', 'Education Institutes', 'Pan-India Customer Support'],
+      visualTitle: 'VoxDesk AI • Live Channel Routing',
+      visualRows: [
+        { label: 'Inbound Voice Desk', value: 'Answers & qualifies 24/7', status: 'Active' },
+        { label: 'WhatsApp Follow-Up', value: '98% open rate confirmations', status: 'Active' },
+        { label: 'Email Triage Engine', value: 'Contextual reply drafting', status: 'Active' },
+        { label: 'CRM Activity Sync', value: 'Call notes & recordings logged', status: 'Synced' },
+      ],
     },
     {
-      id: 'lead-mgmt',
-      product: 'AI Lead Management',
-      headline: 'End-to-end lead capture, qualification, payment recovery & CRM sync.',
-      badge: 'AUTOMATED REVENUE ENGINE',
+      id: 'opstrack-ai',
+      slug: 'opstrack-ai',
+      name: 'OpsTrack AI',
+      shortLabel: 'OpsTrack AI',
+      badge: 'WORKFORCE ACCOUNTABILITY',
+      tagline: 'Daily Task AI-Tracker, Attendance, Geo-Location & Auto Follow-Up Calls',
+      headline: 'Real-time employee task execution, attendance & AI follow-up calls without micromanagement.',
       summary:
-        'Capture Meta, Google, Website Forms, and Inbound Calls into one automated 6-step pipeline with one-click ERP/CRM integration.',
+        'Track daily, weekly, and monthly tasks, attendance clock-ins, breaks, screen activity, and field geo-location while AI automatically calls staff on overdue tasks and notifies managers on WhatsApp.',
+      description:
+        'OpsTrack AI brings calm operational discipline to growing teams. Instead of founders chasing people in WhatsApp groups for updates, OpsTrack AI monitors task progress, verifies field check-ins via geo-location, automatically places friendly AI reminder calls for pending items, and delivers crisp daily/monthly accountability summaries to leadership.',
+      ctaLabel: 'Explore OpsTrack AI',
+      iconKey: 'clipboard',
+      gradient: 'linear-gradient(135deg, #001f8a 0%, #014dd6 55%, #0674fa 100%)',
+      highlights: ['AI Auto Follow-Up Calls', 'Attendance & Geo Tracking', 'Role-Based Privacy'],
       metrics: [
-        { label: 'B2B Inquiries Saved', value: '+60%' },
-        { label: 'Setup Time', value: 'Minutes' },
-        { label: 'Failed Payment Recovery', value: 'Auto' },
-        { label: 'Founder Visibility', value: 'Daily WA' },
-      ],
-      steps: [
-        { title: '1–2. Capture & AI Qualification', detail: 'Meta, Google & Forms flow in -> AI enriches, scores, and calls within seconds.' },
-        { title: '3–4. Multi-Channel & Payment Follow-up', detail: 'Auto Call + WhatsApp + Email sequences + smart reminders for failed payments.' },
-        { title: '5–6. Welcome & One-Click ERP Sync', detail: 'Instant welcome message + bi-directional sync with SAP, Tally, Zoho, or Salesforce.' },
-      ],
-      icon: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/06/icon-marketing.svg',
-    },
-    {
-      id: 'task-tracker',
-      product: 'Daily Task AI-Tracker',
-      headline: 'Real-time employee accountability, attendance, screen tracking & AI follow-up calls.',
-      badge: 'TEAM ACCOUNTABILITY',
-      summary:
-        'Track daily/weekly/monthly tasks, live screens, geo-location check-ins, and break times — while AI auto-calls staff on pending tasks.',
-      metrics: [
-        { label: 'Task Completion', value: '72%+' },
-        { label: 'AI Follow-up Calls', value: 'Auto' },
+        { label: 'Task Completion Rate', value: '72%+' },
+        { label: 'Pending Task Calls', value: 'AI Auto' },
         { label: 'Manager Alerts', value: 'WhatsApp' },
-        { label: 'Role Privacy', value: '4 Tiers' },
+        { label: 'Access Tiers', value: '4 Roles' },
       ],
       steps: [
-        { title: 'Live Activity & Attendance Control', detail: 'Clock-in tracking, break monitoring, and role-based geo-location for field teams.' },
-        { title: 'AI Automatic Follow-up Calls', detail: 'AI automatically calls employees with incomplete daily, weekly, or monthly tasks.' },
-        { title: 'WhatsApp Alerts & Monthly Reports', detail: 'Real-time gap alerts to managers + monthly completion & productivity insights.' },
+        {
+          title: '1. Attendance, Break & Geo Check-Ins',
+          detail: 'Records live clock-ins, shift adherence, breaks, and field-team geo-locations with transparent role-based permissions.',
+        },
+        {
+          title: '2. Automated AI Reminder Calls',
+          detail: 'When daily, weekly, or monthly deliverables slip behind schedule, AI places automatic follow-up calls to staff for status updates.',
+        },
+        {
+          title: '3. WhatsApp Alerts & Monthly Scorecards',
+          detail: 'Managers receive real-time gap alerts on WhatsApp along with clean monthly productivity and execution reports.',
+        },
       ],
-      icon: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/06/icon-small-business.svg',
+      capabilities: [
+        { title: 'Daily / Weekly / Monthly Tasks', desc: 'Structured recurring SOP checklists assigned cleanly across departments.' },
+        { title: 'AI Task Follow-Up Caller', desc: 'Removes awkward manual chasing by letting AI check pending status automatically.' },
+        { title: 'Role-Based Privacy Controls', desc: 'Separate visibility tiers for Owner, Department Head, Team Lead, and HR.' },
+        { title: 'Field Team Geo-Location', desc: 'Accurate on-site visit verification for sales reps, technicians, and field staff.' },
+      ],
+      integrations: ['WhatsApp Alerts', 'AI Voice Calls', 'HR Attendance Exports', 'CoreSync OS'],
+      idealFor: ['Sales & Field Teams', 'Operations-Heavy MSMEs', 'Multi-Branch Offices', 'Founders Scaling 15–500 Staff'],
+      visualTitle: 'OpsTrack AI • Team Execution Live',
+      visualRows: [
+        { label: 'Daily SOP Check-Ins', value: 'Clock-ins & task progress live', status: 'Present' },
+        { label: 'AI Auto Follow-Up Call', value: 'Triggers on overdue deliverables', status: 'Automated' },
+        { label: 'Manager WhatsApp Pings', value: 'Instant delay & completion alerts', status: 'Real-Time' },
+        { label: 'Role Privacy Matrix', value: 'Owner • Head • Lead • HR', status: 'Secured' },
+      ],
     },
     {
-      id: 'ai-crm',
-      product: 'Human + AI CRM',
-      headline: 'AI qualifies thousands of leads so your sales team only closes high-intent buyers.',
-      badge: 'CRM COMMAND CENTER',
+      id: 'dealflow-crm',
+      slug: 'dealflow-crm',
+      name: 'DealFlow CRM',
+      shortLabel: 'DealFlow CRM',
+      badge: 'HUMAN + AI CRM COMMAND CENTER',
+      tagline: 'AI Qualifies High Volume, Your Sales Closers Focus on Winning Deals',
+      headline: 'A live Human + AI CRM that filters noise and hands ready-to-buy leads straight to your closers.',
       summary:
-        'Replace manual chasing with AI first-level qualification calls, lead scoring, and warm human handoffs inside one live command center.',
+        'Replace messy spreadsheets and manual calling lists with built-in AI first-level qualification, intelligent lead scoring, pipeline tracking, and warm handoffs to your sales team.',
+      description:
+        'DealFlow CRM combines the speed of autonomous AI with the trust of human relationship selling. The AI layer handles initial intake, enrichment, scoring, and repetitive qualification calls across thousands of inquiries — surfacing only verified, high-intent prospects with complete conversation history for your employees to close faster.',
+      ctaLabel: 'Explore DealFlow CRM',
+      iconKey: 'trending',
+      gradient: 'linear-gradient(135deg, #023f49 0%, #035c63 60%, #057379 100%)',
+      highlights: ['Built-In AI Calling', 'Lead Scoring & Routing', 'Warm Human Handoff'],
       metrics: [
-        { label: 'Founder Hours Saved', value: '60+ hrs/wk' },
-        { label: 'Lead Quality', value: 'Filtered' },
-        { label: 'Built-in Calling', value: 'Included' },
-        { label: 'Pipeline Stages', value: 'Live' },
+        { label: 'Founder Time Saved', value: '60+ hrs/wk' },
+        { label: 'Lead Filtering', value: 'AI Scored' },
+        { label: 'Calling & WhatsApp', value: 'Built-In' },
+        { label: 'Pipeline Visibility', value: 'Real-Time' },
       ],
       steps: [
-        { title: 'Intake & First-Level Voice AI', detail: 'Handles high lead volume from ads and events without expanding payroll.' },
-        { title: 'Qualification & Scoring', detail: 'Filters out low-intent inquiries and routes ready buyers with full context.' },
-        { title: 'Employee Sales Conversion', detail: 'Reps receive real-time follow-up alerts and focus purely on closing deals.' },
+        {
+          title: '1. Centralized Multi-Source Intake',
+          detail: 'Pulls leads automatically from ads, website forms, WhatsApp, inbound calls, and offline event uploads.',
+        },
+        {
+          title: '2. AI First-Level Qualification & Scoring',
+          detail: 'AI evaluates buyer urgency, requirement fit, and budget so low-intent leads never drain rep bandwidth.',
+        },
+        {
+          title: '3. Warm Sales Handoff & Stage Tracking',
+          detail: 'Sales closers receive full call summaries, WhatsApp transcripts, and smart next-action reminders in one screen.',
+        },
       ],
-      icon: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/06/icon-sales.svg',
+      capabilities: [
+        { title: 'AI Lead Scoring Engine', desc: 'Automatically tags leads as Hot, Warm, or Nurture based on real conversations.' },
+        { title: 'Unified Activity Timeline', desc: 'View every call, WhatsApp chat, email, and payment link status on one card.' },
+        { title: 'Territory & Rep Routing', desc: 'Distribute qualified prospects fairly by language, city, product, or workload.' },
+        { title: 'Conversion Analytics', desc: 'Track campaign-to-deal performance without waiting for weekly manual reports.' },
+      ],
+      integrations: ['LeadClose AI', 'VoxDesk AI', 'Meta & Google Ads', 'Razorpay', 'Excel / CSV Import'],
+      idealFor: ['B2B Sales Teams', 'High-Ticket Consulting', 'Real Estate Agencies', 'Manufacturing & Distribution'],
+      visualTitle: 'DealFlow CRM • Live Pipeline',
+      visualRows: [
+        { label: 'Inbound Lead Pool', value: 'Auto-deduplicated from all ads', status: 'Intake' },
+        { label: 'AI Qualification Calls', value: 'Instant first-touch screening', status: 'Voice AI' },
+        { label: 'High-Intent Filtered', value: 'Routed to reps with full notes', status: 'Hot' },
+        { label: 'Won Deals & Revenue', value: 'Live stage conversion tracking', status: 'Closed' },
+      ],
     },
     {
-      id: 'connected-system',
-      product: '5-Dept AI System',
-      headline: 'Marketing, Sales, Production, Operations & HR unified in one closed-loop rhythm.',
-      badge: 'ONE CONNECTED SYSTEM',
+      id: 'coresync-os',
+      slug: 'coresync-os',
+      name: 'CoreSync OS',
+      shortLabel: 'CoreSync OS',
+      badge: 'ENTERPRISE 5-DEPT AI SYSTEM',
+      tagline: 'Marketing, Sales, Production, Ops & HR Connected with One-Click ERP Sync',
+      headline: 'One closed-loop 5-Department AI Operating System integrated with your ERP & business stack.',
       summary:
-        'Stop buying isolated AI tools your staff refuses to use. Embed AI directly into daily workflows across all 5 business departments.',
+        'Connect Marketing, Sales, Production, Operations, and HR into a single automated rhythm with bi-directional sync across SAP, Tally, Zoho, and Salesforce.',
+      description:
+        'Growing companies outgrow disconnected point tools quickly. CoreSync OS acts as the unified AI backbone connecting all five departments so every lead capture triggers sales execution, every confirmed order triggers production milestones, every dispatch updates Tally/SAP, and founders govern by exception through real-time dashboards.',
+      ctaLabel: 'Explore CoreSync OS',
+      iconKey: 'network',
+      gradient: 'linear-gradient(135deg, #271b6b 0%, #4332aa 60%, #5c48d8 100%)',
+      highlights: ['SAP • Tally • Zoho Sync', '5-Dept Rhythm', 'Exception Governance'],
       metrics: [
-        { label: 'Departments Unified', value: '5' },
+        { label: 'Departments Unified', value: '5 Core' },
         { label: 'Revenue Leakage Stopped', value: '25–35%' },
-        { label: 'Operating Modes', value: 'Autopilot' },
-        { label: 'Coding Required', value: 'Zero' },
+        { label: 'Operating Model', value: 'Autopilot' },
+        { label: 'Custom Coding', value: 'Zero' },
       ],
       steps: [
-        { title: 'Marketing & Sales Alignment', detail: 'Inbound lead capture flows directly into AI qualification and CRM routing.' },
-        { title: 'Production & Operations Sync', detail: 'Automated delivery milestones, daily check-ins, and live ERP synchronization.' },
-        { title: 'HR & Founder Governance', detail: 'Exception-led owner dashboards keep net margins visible and protected.' },
+        {
+          title: '1. Marketing & Sales Synchronization',
+          detail: 'Inbound campaigns connect directly into LeadClose AI and DealFlow CRM for rapid qualification and payment capture.',
+        },
+        {
+          title: '2. Production & Operations Orchestration',
+          detail: 'Confirmed orders automatically trigger task milestones, vendor notifications, and bi-directional ERP/Tally accounting updates.',
+        },
+        {
+          title: '3. HR Governance & Executive Control',
+          detail: 'Role-based exception alerts keep leadership informed of bottlenecks, cashflow gaps, and SLA adherence automatically.',
+        },
       ],
-      icon: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/09/icon-agentforce.svg',
+      capabilities: [
+        { title: 'One-Click ERP Connectors', desc: 'Bi-directional workflow sync with SAP, Tally, Zoho, and Salesforce.' },
+        { title: 'Cross-Dept Automation Rules', desc: 'Eliminate copy-paste handoffs between sales, billing, dispatch, and HR.' },
+        { title: 'Exception-Led Dashboards', desc: 'Surface only critical delays and revenue risks so owners stay strategic.' },
+        { title: 'Custom SOP Engineering', desc: 'Tailored rollout designed around your exact business model and compliance rules.' },
+      ],
+      integrations: ['SAP', 'Tally', 'Zoho', 'Salesforce', 'Razorpay', 'Custom REST Webhooks'],
+      idealFor: ['Scaling Mid-Size Enterprises', 'Manufacturers & Distributors', 'Multi-Entity Groups', 'Custom AI Transformation'],
+      visualTitle: 'CoreSync OS • Closed-Loop Rhythm',
+      visualRows: [
+        { label: '01 • Marketing & 02 • Sales', value: 'Lead capture -> AI close in <10s', status: 'Phase 1' },
+        { label: '03 • Production & 04 • Ops', value: 'Order milestones + ERP sync', status: 'Phase 2' },
+        { label: '05 • HR & Accountability', value: 'Attendance, tasks & audit logs', status: 'Phase 3' },
+        { label: 'Executive Governance', value: 'Exception-only founder briefings', status: 'Autopilot' },
+      ],
     },
-  ] as DemoTourItem[],
+  ] as ProductItem[],
 
   highlightStats: [
-    '32+ Indian Languages',
+    'Meta + Razorpay + WhatsApp',
+    'AI Owner WhatsApp Updates',
+    'AI Dead-Lead Recovery Calls',
+    '32+ Global & Indian Languages',
     '<10s First Response',
     '98% WhatsApp Opens',
-    '3x Conversion Uplift',
     '25%–35% Leakage Stopped',
-    '60+ Founder Hrs/Wk Saved',
     'One-Click SAP / Tally / Zoho',
-    'Zero Coding Required',
   ],
 
-  platformLayers: [
-    {
-      id: 'unified-ai',
-      shortLabel: 'Calls + WA + Email',
-      eyebrow: 'AiTelemate & AiWhatsAppAgent • Unified Conversations',
-      title: 'AI Agents for Calls, WhatsApp & Email that respond in <10s',
-      desc: 'One connected AI workflow speaks 32+ Indian languages, qualifies leads, books appointments, recovers failed payments, and updates your CRM 24/7 with 98% message open rates.',
-      cta: 'Explore Unified AI Agents',
-      icon: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/06/icon-service.svg',
-      gradient: 'linear-gradient(135deg, #001c80 0%, #0333b8 55%, #0663e8 100%)',
-      highlights: ['32+ Indian Languages', '<10s Response Time', '3x Conversion Uplift'],
-      visualTitle: 'Shared AI Workflow • Live Channel Routing',
-      visualRows: [
-        { label: 'Inbound Voice AI (AiTelemate)', value: 'Answers & books slots 24/7', status: 'Active' },
-        { label: 'WhatsApp Agent (98% Opens)', value: 'Instant replies + daily owner summary', status: 'Active' },
-        { label: 'Email Triage Engine', value: 'Drafts replies & triggers follow-ups', status: 'Active' },
-        { label: 'CRM Outcome', value: 'Clean handoffs • More conversions', status: 'Synced' },
-      ],
-    },
-    {
-      id: 'lead-engine',
-      shortLabel: 'Lead Management',
-      eyebrow: 'End-to-End Revenue Engine • Lead Automation',
-      title: 'AI Automated Lead Management & Payment Recovery',
-      desc: 'Unify Meta, Google, Website Forms, and Inbound Calls into an automated 6-step revenue pipeline — complete with instant welcome sequences, failed payment recovery, and WhatsApp founder reports.',
-      cta: 'Explore Lead Engine',
-      icon: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/06/icon-marketing.svg',
-      gradient: 'linear-gradient(135deg, #091878 0%, #162bb0 60%, #1e42cf 100%)',
-      highlights: ['Meta + Google + Forms', 'Payment Follow-up', 'Daily/Weekly Reports'],
-      visualTitle: 'Ask Your AI WhatsApp Agent • 10:30 AM Summary',
-      visualRows: [
-        { label: 'New Leads Today', value: '42 qualified automatically', status: 'Live' },
-        { label: 'Pending Follow-ups', value: '7 scheduled across Call + WA', status: 'Queued' },
-        { label: 'Payment Failures', value: '3 smart reminders triggered', status: 'Recovering' },
-        { label: 'Conversions This Week', value: '9 deals closed via AI assist', status: '+3x Lift' },
-      ],
-    },
-    {
-      id: 'task-tracker',
-      shortLabel: 'Daily Task Tracker',
-      eyebrow: 'Team Accountability • HR & Geo-Location',
-      title: 'Daily Task AI-Tracker for Every Employee',
-      desc: 'Track daily, weekly, and monthly tasks, real-time screen activity, attendance clock-ins, breaks, and field geo-location — while AI automatically calls staff on pending tasks and alerts managers on WhatsApp.',
-      cta: 'Explore Employee AI-Tracker',
-      icon: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/06/icon-small-business.svg',
-      gradient: 'linear-gradient(135deg, #001f8a 0%, #014dd6 55%, #0674fa 100%)',
-      highlights: ['AI Auto-Follow-up Calls', 'Screen & Geo Tracking', 'Monthly Reports'],
-      visualTitle: 'Real-Time Employee Control • Live Now',
-      visualRows: [
-        { label: 'Rahul Sharma (Sales Exec)', value: 'Clock-in 09:05 AM • 08h 15m • 72% Done', status: 'Present' },
-        { label: 'AI Automatic Follow-up Call', value: 'Auto-calls staff on pending tasks', status: 'Automated' },
-        { label: 'Manager WhatsApp Alerts', value: 'Instant delay & completion pings', status: 'Real-Time' },
-        { label: 'Role-Based Privacy', value: 'Owner • Dept Head • Team Lead • HR', status: 'Secured' },
-      ],
-    },
-    {
-      id: 'human-ai-crm',
-      shortLabel: 'Human + AI CRM',
-      eyebrow: 'CRM Command Center • Qualification to Closing',
-      title: 'Human + AI-Powered CRM that filters & routes high-intent leads',
-      desc: 'AI handles repetitive first-level qualification calls, scoring, and nurturing for thousands of leads — handing only high-intent, sales-ready prospects to your employees for relationship closing.',
-      cta: 'Explore AI CRM Command Center',
-      icon: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/06/icon-sales.svg',
-      gradient: 'linear-gradient(135deg, #023f49 0%, #035c63 60%, #057379 100%)',
-      highlights: ['Built-in Calling', 'Lead Scoring & Routing', 'Warm Human Handoff'],
-      visualTitle: 'Leads by Status • Live Pipeline',
-      visualRows: [
-        { label: 'New Inbound Leads', value: '148 captured from Ads & Web', status: 'Intake' },
-        { label: 'AI Qualification Calls', value: '94 called within seconds', status: 'Voice AI' },
-        { label: 'Filtered High-Quality', value: '62 scored & routed to reps', status: 'Hot' },
-        { label: 'Won Deals', value: '24 closed with leaner effort', status: 'Closed' },
-      ],
-    },
-    {
-      id: 'connected-erp',
-      shortLabel: '5-Dept & ERP Sync',
-      eyebrow: 'One Connected AI Business System • Zero Coding',
-      title: '5-Department AI Framework with One-Click ERP/CRM Sync',
-      desc: 'Connect Marketing, Sales, Production, Operations, and HR into a single closed-loop operating rhythm with bi-directional sync for SAP, Tally, Zoho, and Salesforce.',
-      cta: 'Explore Connected Architecture',
-      icon: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/06/icon-data-cloud.svg',
-      gradient: 'linear-gradient(135deg, #271b6b 0%, #4332aa 60%, #5c48d8 100%)',
-      highlights: ['SAP • Tally • Zoho', '5-Dept Rhythm', 'Exception Governance'],
-      visualTitle: 'Closed-Loop Business Rhythm',
-      visualRows: [
-        { label: '01 • Marketing & 02 • Sales', value: 'Lead captured -> AI qualifies in <10s', status: 'Phase 1' },
-        { label: '03 • Production & 04 • Ops', value: 'Delivery milestones + ERP/Tally sync', status: 'Phase 2' },
-        { label: '05 • HR & Training', value: 'Attendance, task tracker & audit logs', status: 'Phase 3' },
-        { label: 'Owner Governance', value: 'Exception-only alerts • Protected margins', status: 'Autopilot' },
-      ],
-    },
-  ] as PlatformLayer[],
-
   integrations: [
+    { name: 'Meta Lead Ads', tag: 'Instant Sync' },
+    { name: 'Razorpay', tag: 'Live Payments' },
     { name: 'WhatsApp Business', tag: '98% Opens' },
     { name: 'AI Voice Calls', tag: '32+ Languages' },
-    { name: 'Meta Lead Ads', tag: 'Instant Sync' },
-    { name: 'Google Ads', tag: 'Instant Sync' },
+    { name: 'Google Ads', tag: 'Auto Capture' },
     { name: 'SAP & Tally', tag: 'One-Click ERP' },
     { name: 'Zoho & Salesforce', tag: 'Bi-Directional' },
     { name: 'Gmail & SMTP', tag: 'Email Triage' },
-    { name: 'Geo-Location HR', tag: 'Field Teams' },
   ],
 
   contrastPillars: [
-    { title: 'Stop Revenue Leakage', desc: 'Recover the 25%–35% monthly revenue lost to missed follow-ups and manual ops.' },
-    { title: 'Seconds, Not Days', desc: '60% of B2B inquiries die after day 2. AI responds in under 10 seconds, 24/7.' },
-    { title: 'Zero Coding Required', desc: 'Automate inside the WhatsApp, Call, and CRM channels your staff already uses.' },
-    { title: 'Owner Freedom', desc: 'Cut 60+ hrs/week of daily firefighting down to exception-led governance.' },
-    { title: 'Protected Margins', desc: 'Scale execution capacity digitally without inflating payroll headcount.' },
-  ],
-
-  pricingTiers: [
-    {
-      id: 'kundali',
-      tabLabel: '1:1 Business Kundali (₹999)',
-      badge: 'WEBINAR EXCLUSIVE • SAVE 90%',
-      headline: 'Get your Business Kundali in a 45-min 1:1 Founder Session — ₹999 One-Time',
-      desc: 'Pinpoint exact revenue leakage, performance gaps, margin pressure, and missed upsells with a custom 5-department automation blueprint.',
-      deliverables: [
-        'Qualification Blueprint to recover B2B inquiries fast',
-        '5-Department Rollout Roadmap (Sales, Marketing, Ops, Production, HR)',
-        'Exact ROI Audit quantifying net margin lift',
-        'Ready WhatsApp & Voice Script Kit + FREE AiWhatsAppMate Lifetime Bonus',
-      ],
-      price: '₹999',
-      priceSub: 'One-Time Access • No recurring fee',
-      cta: 'Pay ₹999 & Book 1:1 Session',
-    },
-    {
-      id: 'saas',
-      tabLabel: 'Plug & Play SaaS (₹10–20K/mo)',
-      badge: 'LEVEL 3 • GROWTH SUITE',
-      headline: 'Plug-and-Play AI Software Suite — ₹10–20K / Month',
-      desc: 'Deploy our proven self-serve & assisted onboarding AI tools immediately across your sales and operations teams.',
-      deliverables: [
-        'AiTelemate — Auto AI Calling & First-Level Lead Qualification',
-        'AiWhatsAppAgent — 24/7 Customer Conversations in 32+ Languages',
-        'Daily Task AI-Tracker — Employee Attendance, Screen & Geo Accountability',
-        'AI CRM Command Center + Meta/Google/Forms Lead Management',
-      ],
-      price: '₹10–20K',
-      priceSub: 'Per Month • Assisted Onboarding Included',
-      cta: 'Start SaaS Deployment',
-    },
-    {
-      id: 'enterprise',
-      tabLabel: 'Full AI Automation (₹5–20L)',
-      badge: 'LEVEL 4 • BESPOKE ENTERPRISE',
-      headline: 'Full End-to-End Custom AI Automation — ₹5–20 Lakh',
-      desc: 'Complete bespoke AI engineering, bi-directional ERP integration, and cross-department workflow orchestration for scaling enterprises.',
-      deliverables: [
-        'Custom Bi-Directional ERP/CRM Sync (SAP, Tally, Zoho, Salesforce)',
-        'Custom Multi-Channel Voice & WhatsApp Bots tailored to your SOPs',
-        'Exception-Led Governance Dashboards & Cashflow Leak Alerts',
-        'Dedicated Global Ai Ayurrishi Engineering Partner (10x ROI Leverage)',
-      ],
-      price: '₹5–20L',
-      priceSub: 'Full-Stack Custom Rollout • Dedicated Team',
-      cta: 'Request Custom Proposal',
-    },
+    { title: 'Stop Revenue Leakage', desc: 'Recover the 25%–35% monthly revenue lost to missed follow-ups, cold leads, and failed payments.' },
+    { title: 'Seconds, Not Days', desc: '60% of inquiries go cold after day 2. AI engages on WhatsApp and phone in under 10 seconds.' },
+    { title: 'AI Payment Recovery', desc: 'Dropped leads and failed checkouts receive polite automated AI calls to complete payment.' },
+    { title: 'Owner Freedom', desc: 'Receive crisp live sales and revenue updates straight on WhatsApp — zero constant firefighting.' },
+    { title: 'Protected Margins', desc: 'Scale sales, support, and operations capacity digitally without bloating payroll headcount.' },
   ],
 
   deepDiveTabs: [
@@ -409,65 +419,54 @@ export const SITE_CONFIG = {
       id: 'depts',
       label: '5-Department AI Framework',
       cards: [
-        { tag: '01 • MARKETING', title: 'Captures inbound Meta, Google & Form leads automatically', cta: 'See workflow' },
-        { tag: '02 • SALES', title: 'Instant AI qualification calls & warm human handoffs', cta: 'See workflow' },
-        { tag: '03 • PRODUCTION & OPS', title: 'Automated delivery milestones & one-click ERP/Tally sync', cta: 'See workflow' },
-        { tag: '04 • HR & TRAINING', title: 'Attendance, geo-location, AI follow-up calls & reports', cta: 'See workflow' },
+        { tag: '01 • MARKETING', title: 'Captures Meta, Google & Web Form leads automatically', cta: 'Explore LeadClose AI', slug: 'leadclose-ai' },
+        { tag: '02 • SALES', title: 'AI WhatsApp closing, Razorpay links & dead-lead recovery calls', cta: 'Explore DealFlow CRM', slug: 'dealflow-crm' },
+        { tag: '03 • PRODUCTION & OPS', title: 'Automated milestones & one-click SAP / Tally ERP sync', cta: 'Explore CoreSync OS', slug: 'coresync-os' },
+        { tag: '04 • HR & ACCOUNTABILITY', title: 'Attendance, geo-location, AI task calls & manager alerts', cta: 'Explore OpsTrack AI', slug: 'opstrack-ai' },
       ],
     },
     {
       id: 'leaks',
       label: '3 Revenue Leaks We Stop',
       cards: [
-        { tag: 'LEAK #1 • -8% DRAG', title: 'Missed Follow-ups: 60% of B2B inquiries die after day 2', cta: 'Fix with AI Calls' },
-        { tag: 'LEAK #2 • -12% DRAG', title: 'Manual Operations: Founder stuck firefighting 60+ hrs/wk', cta: 'Fix with Tracker' },
-        { tag: 'LEAK #3 • -18% DRAG', title: 'Zero Forecasting: No daily audit report for cashflow gaps', cta: 'Fix with Reports' },
-        { tag: 'RESULT • AUTOPILOT', title: '25%–35% monthly revenue protected & net margins lifted', cta: 'Book Kundali' },
+        { tag: 'LEAK #1 • MISSED FOLLOW-UPS', title: '60% of inquiries die after day 2 without rapid response', cta: 'Fix with VoxDesk AI', slug: 'voxdesk-ai' },
+        { tag: 'LEAK #2 • FAILED PAYMENTS', title: 'Cold leads & dropped checkouts recovered via AI calling', cta: 'Fix with LeadClose AI', slug: 'leadclose-ai' },
+        { tag: 'LEAK #3 • ZERO VISIBILITY', title: 'Founders lack live sales & execution updates on WhatsApp', cta: 'Fix with CoreSync OS', slug: 'coresync-os' },
+        { tag: 'RESULT • AUTOPILOT', title: '25%–35% revenue protected with calmer team execution', cta: 'Talk to our team', slug: 'leadclose-ai' },
       ],
     },
     {
       id: 'transition',
       label: 'Manual to AI Autopilot',
       cards: [
-        { tag: 'STAGE 1 • MANUAL', title: 'Leads wait while teams chase spreadsheets & updates manually', cta: 'Upgrade stage' },
-        { tag: 'STAGE 2 • ASSISTED', title: 'AI drafts replies, but humans still hand off every step', cta: 'Upgrade stage' },
-        { tag: 'STAGE 3 • AUTOPILOT', title: 'AI acts on repetition; humans handle judgment & closing', cta: 'Go Autopilot' },
-        { tag: 'RULE • START SMALL', title: 'Automate one repetitive workflow first inside existing channels', cta: 'Get started' },
+        { tag: 'STAGE 1 • MANUAL', title: 'Leads wait in spreadsheets while staff chases updates', cta: 'See DealFlow CRM', slug: 'dealflow-crm' },
+        { tag: 'STAGE 2 • CONNECTED', title: 'Meta, Razorpay & WhatsApp sync into one live pipeline', cta: 'See LeadClose AI', slug: 'leadclose-ai' },
+        { tag: 'STAGE 3 • AUTOPILOT', title: 'AI handles chats, recovery calls & owner briefings 24/7', cta: 'See VoxDesk AI', slug: 'voxdesk-ai' },
+        { tag: 'RULE • START FOCUSED', title: 'Deploy one high-impact workflow first, then expand across teams', cta: 'See CoreSync OS', slug: 'coresync-os' },
       ],
     },
   ],
 
   faqs: [
     {
-      q: 'What does Global Ai Ayurrishi build and automate?',
-      a: 'Global Ai Ayurrishi builds connected AI business autopilot systems for MSME and mid-size companies: AI Agents for Calls + WhatsApp + Email (32+ Indian languages), AI Automated Lead Management, Daily Task AI-Tracker for employee accountability, and Human + AI-Powered CRM with one-click SAP/Tally/Zoho/Salesforce sync.',
+      q: 'What makes LeadClose AI different from a regular CRM?',
+      a: 'LeadClose AI is a complete lead-to-payment revenue engine. It connects Meta Lead Ads, Razorpay, WhatsApp automation, an AI Customer WhatsApp Agent that closes payments, an AI Recovery Calling Agent that automatically calls dead or failed leads to recover payment, and an AI Owner Assistant that reports live sales straight to your WhatsApp.',
     },
     {
-      q: 'Will my staff resist using another complicated tool?',
-      a: 'No! Instead of forcing staff into another dashboard, we automate directly inside the WhatsApp, phone, and CRM channels your team already uses — backed by AI follow-up calls and clear role-based visibility.',
+      q: 'Why is there no pricing listed on this website?',
+      a: 'Every business has unique lead volume, language requirements, integrations, and team workflows. Submit your basic company details through our consultation form, and our solutions team will design a tailored deployment scope for your business.',
     },
     {
-      q: 'What is included in the ₹999 1:1 Business Kundali session?',
-      a: 'You get a 45-minute 1:1 founder audit covering a Qualification Blueprint, a 5-Department AI Roadmap, an Exact ROI Audit pinpointing revenue leaks, a ready WhatsApp & Voice Script Kit, plus a lifetime bonus of AiWhatsAppMate.',
+      q: 'Can I submit my request using a normal Gmail address?',
+      a: 'Yes! Whether you use a company domain email or a personal Gmail address, our team welcomes your inquiry and will follow up promptly on phone, WhatsApp, or email.',
     },
     {
-      q: 'How can I contact Global Ai Ayurrishi directly?',
-      a: 'Call us directly at +91 9310256515 or email Globalaiayurrishi@gmail.com. You can also book a 1:1 Business Kundali or live product walkthrough right from this page.',
-    },
-  ],
-
-  footerColumns: [
-    {
-      title: 'AI Products',
-      links: ['AI Calls + WhatsApp + Email', 'AI Automated Lead Management', 'Daily Task AI-Tracker', 'Human + AI CRM', 'AiTelemate & AiWhatsAppAgent', 'One-Click ERP / CRM Sync'],
+      q: 'Will my team need to learn complicated new software?',
+      a: 'No. We embed AI directly into the channels your staff and customers already trust — WhatsApp, phone calls, email, and simple visual pipelines — with zero coding required.',
     },
     {
-      title: 'Plans & Solutions',
-      links: ['1:1 Business Kundali (₹999)', 'Plug & Play SaaS (₹10–20K/mo)', 'Full Custom Automation (₹5–20L)', '5-Department AI Framework', 'Payment Failure Recovery', 'Book Live Demo'],
-    },
-    {
-      title: 'Global Ai Ayurrishi',
-      links: ['Call: +91 9310256515', 'Email: Globalaiayurrishi@gmail.com', 'Ask Ayurrishi AI', 'Employee Privacy & Controls', 'ROI & Revenue Audit', 'Contact Founder Desk'],
+      q: 'How can I reach Global Ai Ayurrishi directly?',
+      a: 'Call or WhatsApp us at +91 9310256515, email Globalaiayurrishi@gmail.com, or submit the quick consultation form on our Contact page.',
     },
   ],
 };

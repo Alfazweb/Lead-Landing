@@ -1,13 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import {
-  ArrowRight,
-  Bot,
-  CheckCircle2,
-  RotateCcw,
-  Send,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import { ArrowRight, Bot, CheckCircle2, RotateCcw, Send, Sparkles, X } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 interface ChatMessage {
@@ -15,7 +7,9 @@ interface ChatMessage {
   role: 'user' | 'assistant';
   text: string;
   trace?: string;
-  ctaType?: 'trial' | 'demo';
+  ctaLabel?: string;
+  ctaPath?: string;
+  openInquiry?: boolean;
 }
 
 interface AiAssistantWidgetProps {
@@ -23,49 +17,89 @@ interface AiAssistantWidgetProps {
   onToggle: (open: boolean) => void;
   externalPrompt: string | null;
   onConsumeExternalPrompt: () => void;
-  onOpenTrial: () => void;
-  onOpenDemo: () => void;
+  onOpenInquiry: (productInterest?: string) => void;
+  onNavigate: (path: string) => void;
 }
 
 function generateSmartReply(query: string): Omit<ChatMessage, 'id' | 'role'> {
   const q = query.toLowerCase();
 
-  if (q.includes('price') || q.includes('pricing') || q.includes('999') || q.includes('kundali') || q.includes('saas') || q.includes('plan')) {
+  if (q.includes('price') || q.includes('pricing') || q.includes('cost') || q.includes('plan') || q.includes('fee')) {
     return {
-      trace: 'Global Ai Ayurrishi • Plans & Pricing',
-      text: 'We offer 3 clear steps: (1) 1:1 Business Kundali 45-min founder audit at ₹999 one-time (includes AiWhatsAppMate lifetime bonus), (2) Plug-and-Play AI SaaS Suite at ₹10–20K/month (AiTelemate, AiWhatsAppAgent, Task Tracker, AI CRM), and (3) Full End-to-End Custom AI Automation (₹5–20 Lakh).',
-      ctaType: 'trial',
+      trace: 'Custom Consultation Only',
+      text: 'We do not display fixed public pricing because every business has different lead volume, integrations, and team workflows. Share your Company Name, Name, Phone, Email (company or Gmail), and Turnover — our team will prepare a tailored walkthrough!',
+      ctaLabel: 'Open Consultation Form',
+      openInquiry: true,
     };
   }
 
-  if (q.includes('contact') || q.includes('phone') || q.includes('email') || q.includes('call') && q.includes('number')) {
+  if (
+    q.includes('lead') ||
+    q.includes('meta') ||
+    q.includes('razorpay') ||
+    q.includes('recover') ||
+    q.includes('dead') ||
+    q.includes('failed') ||
+    q.includes('owner')
+  ) {
     return {
-      trace: 'Founder Desk • Direct Contact',
-      text: `You can reach ${SITE_CONFIG.brand.name} directly at +91 9310256515 or email Globalaiayurrishi@gmail.com. Want to book your ₹999 1:1 Business Kundali session right now?`,
-      ctaType: 'trial',
+      trace: 'LeadClose AI • Flagship Engine',
+      text: 'LeadClose AI is our flagship product! It connects Meta Lead Ads, Razorpay payments, and WhatsApp automation. It includes: (1) AI Customer WhatsApp Agent that chats & collects Razorpay payments, (2) AI Recovery Calling Agent that auto-calls dead/failed leads to finish payment, and (3) AI Owner WhatsApp Assistant that sends live sales & revenue updates straight to you!',
+      ctaLabel: 'View LeadClose AI Page',
+      ctaPath: '/products/leadclose-ai',
     };
   }
 
-  if (q.includes('task') || q.includes('tracker') || q.includes('employee') || q.includes('attendance') || q.includes('hr')) {
+  if (q.includes('voice') || q.includes('language') || q.includes('whatsapp') || q.includes('email')) {
     return {
-      trace: 'Daily Task AI-Tracker • HR & Ops',
-      text: 'Our Daily Task AI-Tracker tracks daily/weekly/monthly tasks, live screen activity, attendance clock-ins, breaks, and field geo-location (role-based privacy). AI automatically calls staff on pending tasks and sends instant WhatsApp alerts to managers!',
-      ctaType: 'demo',
+      trace: 'VoxDesk AI • 32+ Languages',
+      text: 'VoxDesk AI handles inbound/outbound AI Voice Calls, WhatsApp messaging, and Email triage 24/7 in 32+ Global & Indian Languages with <10s response time and automatic CRM logging.',
+      ctaLabel: 'View VoxDesk AI Page',
+      ctaPath: '/products/voxdesk-ai',
     };
   }
 
-  if (q.includes('whatsapp') || q.includes('voice') || q.includes('language') || q.includes('lead') || q.includes('crm') || q.includes('erp')) {
+  if (q.includes('task') || q.includes('pulse') || q.includes('employee') || q.includes('attendance') || q.includes('hr')) {
     return {
-      trace: 'Unified AI System • 32+ Languages',
-      text: 'Our AI Agents handle Calls (AiTelemate), WhatsApp (AiWhatsAppAgent — 98% open rate), and Email in 32+ Indian languages with <10s response time. They capture Meta/Google/Form leads, recover failed payments, and sync 1-click with SAP, Tally, Zoho, or Salesforce!',
-      ctaType: 'demo',
+      trace: 'OpsTrack AI • Accountability',
+      text: 'OpsTrack AI tracks daily/weekly/monthly tasks, attendance clock-ins, breaks, and field geo-location with 4-tier role privacy. AI auto-calls employees on pending tasks and sends instant WhatsApp alerts to managers.',
+      ctaLabel: 'View OpsTrack AI Page',
+      ctaPath: '/products/opstrack-ai',
+    };
+  }
+
+  if (q.includes('crm') || q.includes('core') || q.includes('sales')) {
+    return {
+      trace: 'DealFlow CRM • Human + AI',
+      text: 'DealFlow CRM lets AI handle repetitive first-level qualification calls and lead scoring so your human closers receive only verified, high-intent buyers with full chat & call history.',
+      ctaLabel: 'View DealFlow CRM Page',
+      ctaPath: '/products/dealflow-crm',
+    };
+  }
+
+  if (q.includes('grid') || q.includes('erp') || q.includes('sap') || q.includes('tally') || q.includes('zoho')) {
+    return {
+      trace: 'CoreSync OS • 5-Dept System',
+      text: 'CoreSync OS connects Marketing, Sales, Production, Operations, and HR into one closed-loop AI operating system with one-click bi-directional sync for SAP, Tally, Zoho, and Salesforce.',
+      ctaLabel: 'View CoreSync OS Page',
+      ctaPath: '/products/coresync-os',
+    };
+  }
+
+  if (q.includes('contact') || q.includes('phone') || q.includes('number') || q.includes('gmail')) {
+    return {
+      trace: 'Direct Contact Desk',
+      text: `Call or WhatsApp ${SITE_CONFIG.brand.name} at ${SITE_CONFIG.brand.phone} or email ${SITE_CONFIG.brand.email}. You can also submit our quick consultation form using either a company email or normal Gmail!`,
+      ctaLabel: 'Open Contact Page',
+      ctaPath: '/contact',
     };
   }
 
   return {
-    trace: `${SITE_CONFIG.brand.name} • AI Autopilot`,
-    text: `Great question about "${query}". ${SITE_CONFIG.brand.name} stops 25%–35% monthly revenue leakage by connecting AI Calls, WhatsApp, Email, Lead Management, Daily Task AI-Tracker, and Human+AI CRM — with zero coding required. Call +91 9310256515 or email Globalaiayurrishi@gmail.com to get started!`,
-    ctaType: 'trial',
+    trace: `${SITE_CONFIG.brand.name} • 5-Product Suite`,
+    text: 'We offer 5 unique AI products: LeadClose AI (Flagship Meta + Razorpay + WhatsApp + Recovery Calling), VoxDesk AI, OpsTrack AI, DealFlow CRM, and CoreSync OS. Click below to explore all 5 products or request a tailored walkthrough!',
+    ctaLabel: 'Explore All 5 Products',
+    ctaPath: '/products',
   };
 }
 
@@ -74,22 +108,22 @@ export function AiAssistantWidget({
   onToggle,
   externalPrompt,
   onConsumeExternalPrompt,
-  onOpenTrial,
-  onOpenDemo,
+  onOpenInquiry,
+  onNavigate,
 }: AiAssistantWidgetProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'welcome',
       role: 'assistant',
       trace: `${SITE_CONFIG.brand.name} • Online`,
-      text: `Namaste! Welcome to ${SITE_CONFIG.brand.name}. Ask me about AI Calls + WhatsApp + Email, Daily Task AI-Tracker, Human+AI CRM, ₹999 Business Kundali, or reach us at +91 9310256515.`,
+      text: 'Namaste! Ask me about LeadClose AI (Meta + Razorpay + WhatsApp + AI Calling Recovery), any of our 5 AI products, or book a free consultation.',
     },
   ]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const sendPrompt = async (text: string) => {
+  const sendPrompt = (text: string) => {
     const clean = text.trim();
     if (!clean) return;
 
@@ -100,20 +134,16 @@ export function AiAssistantWidget({
       const generated = generateSmartReply(clean);
       setMessages((prev) => [
         ...prev,
-        {
-          id: `a-${Date.now()}`,
-          role: 'assistant',
-          ...generated,
-        },
+        { id: `a-${Date.now()}`, role: 'assistant', ...generated },
       ]);
       setTyping(false);
-    }, 550);
+    }, 450);
   };
 
   useEffect(() => {
     if (externalPrompt) {
       onToggle(true);
-      void sendPrompt(externalPrompt);
+      sendPrompt(externalPrompt);
       onConsumeExternalPrompt();
     }
   }, [externalPrompt, onConsumeExternalPrompt, onToggle]);
@@ -129,7 +159,7 @@ export function AiAssistantWidget({
     if (!input.trim() || typing) return;
     const next = input;
     setInput('');
-    void sendPrompt(next);
+    sendPrompt(next);
   };
 
   if (!isOpen) {
@@ -168,7 +198,7 @@ export function AiAssistantWidget({
           <div>
             <div style={{ fontWeight: 700, fontSize: 14.5 }}>{SITE_CONFIG.brand.aiAssistantName}</div>
             <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.82)' }}>
-              ● {SITE_CONFIG.brand.name} • +91 9310256515
+              ● {SITE_CONFIG.brand.name}
             </div>
           </div>
         </div>
@@ -178,14 +208,14 @@ export function AiAssistantWidget({
             type="button"
             className="icon-btn"
             style={{ color: '#fff' }}
-            title="Reset conversation"
+            title="Reset chat"
             onClick={() =>
               setMessages([
                 {
                   id: 'welcome-reset',
                   role: 'assistant',
                   trace: 'Session Reset',
-                  text: `How can ${SITE_CONFIG.brand.name} automate your business today?`,
+                  text: 'How can Global Ai Ayurrishi help automate your business today?',
                 },
               ])
             }
@@ -196,7 +226,7 @@ export function AiAssistantWidget({
             type="button"
             className="icon-btn"
             style={{ color: '#fff' }}
-            title="Close assistant"
+            title="Close chat"
             onClick={() => onToggle(false)}
           >
             <X size={18} />
@@ -220,15 +250,19 @@ export function AiAssistantWidget({
             <div style={{ color: msg.role === 'user' ? '#032d60' : '#1b2b3e', lineHeight: 1.5 }}>
               {msg.text}
             </div>
-            {msg.ctaType && (
+            {msg.ctaLabel && (
               <div style={{ marginTop: 10 }}>
                 <button
                   type="button"
                   className="btn btn-pill-blue btn-sm"
                   style={{ fontSize: 12, padding: '6px 12px' }}
-                  onClick={msg.ctaType === 'trial' ? onOpenTrial : onOpenDemo}
+                  onClick={() => {
+                    onToggle(false);
+                    if (msg.openInquiry) onOpenInquiry();
+                    else if (msg.ctaPath) onNavigate(msg.ctaPath);
+                  }}
                 >
-                  {msg.ctaType === 'trial' ? 'Book ₹999 Business Kundali' : 'View Live Modules'}
+                  {msg.ctaLabel}
                   <ArrowRight size={13} />
                 </button>
               </div>
@@ -239,7 +273,7 @@ export function AiAssistantWidget({
         {typing && (
           <div className="agent-bubble-bot">
             <div style={{ fontSize: 11.5, color: '#0176d3', fontWeight: 600, marginBottom: 4 }}>
-              Ayurrishi AI is replying...
+              Ayurrishi AI is typing...
             </div>
             <div className="typing-dots">
               <span />
@@ -260,13 +294,13 @@ export function AiAssistantWidget({
           overflowX: 'auto',
         }}
       >
-        {['₹999 Kundali & Plans', 'Daily Task Tracker', 'Contact Details'].map((q) => (
+        {['LeadClose AI', 'OpsTrack AI', 'Contact Desk'].map((q) => (
           <button
             key={q}
             type="button"
             className="ai-chip"
             style={{ whiteSpace: 'nowrap' }}
-            onClick={() => void sendPrompt(q)}
+            onClick={() => sendPrompt(q)}
           >
             {q}
           </button>
@@ -278,7 +312,7 @@ export function AiAssistantWidget({
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask about AI Calls, WhatsApp, CRM, Pricing..."
+          placeholder="Ask about LeadClose AI, Voice, CRM..."
           style={{
             flex: 1,
             border: '1px solid #d8e6f3',
@@ -293,6 +327,7 @@ export function AiAssistantWidget({
           className="btn btn-pill-blue btn-sm"
           style={{ padding: '10px 14px', borderRadius: 10 }}
           disabled={typing}
+          aria-label="Send message"
         >
           <Send size={15} />
         </button>

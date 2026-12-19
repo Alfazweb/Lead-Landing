@@ -3,43 +3,55 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ArchitectureAndProducts } from './components/ArchitectureAndProducts';
 import { TrustAndResources } from './components/TrustAndResources';
+import { Footer } from './components/Footer';
 import { AiAssistantWidget } from './components/AiAssistantWidget';
 import { ModalType, Modals } from './components/Modals';
-import { DemoTourItem } from './data/siteConfig';
+import { ProductsPage } from './pages/ProductsPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
+import { PageRoute, SITE_CONFIG } from './data/siteConfig';
+
+function parseHashRoute(hash: string): PageRoute {
+  const clean = hash.replace(/^#/, '') || '/';
+  if (clean === '/' || clean === '') return { page: 'home' };
+  if (clean === '/products') return { page: 'products' };
+  if (clean.startsWith('/products/')) {
+    const slug = clean.slice('/products/'.length).replace(/\/$/, '');
+    if (SITE_CONFIG.products.some((p) => p.slug === slug)) {
+      return { page: 'product', slug };
+    }
+    return { page: 'products' };
+  }
+  if (clean === '/about') return { page: 'about' };
+  if (clean === '/contact') return { page: 'contact' };
+  if (clean === '/privacy-policy') return { page: 'privacy' };
+  if (clean === '/terms-and-conditions') return { page: 'terms' };
+  return { page: 'home' };
+}
 
 export function App() {
+  const [route, setRoute] = useState<PageRoute>(() => parseHashRoute(window.location.hash));
   const [modal, setModal] = useState<ModalType>(null);
-  const [selectedTour, setSelectedTour] = useState<DemoTourItem | null>(null);
+  const [inquiryProduct, setInquiryProduct] = useState<string>('General Consultation');
   const [aiOpen, setAiOpen] = useState(false);
   const [queuedPrompt, setQueuedPrompt] = useState<string | null>(null);
 
+  const navigate = useCallback((path: string) => {
+    const normalized = path.startsWith('/') ? path : `/${path}`;
+    window.location.hash = normalized;
+    setRoute(parseHashRoute(`#${normalized}`));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   useEffect(() => {
-    if (window.location.hash) {
-      const targetId = window.location.hash.slice(1);
-      window.setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          const y = el.getBoundingClientRect().top + window.scrollY - 260;
-          window.scrollTo({ top: Math.max(0, y) });
-        }
-      }, 150);
-    }
-
-    const targets = document.querySelectorAll('[data-reveal]');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const onHashChange = () => {
+      setRoute(parseHashRoute(window.location.hash));
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   useEffect(() => {
@@ -55,66 +67,92 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const handleOpenInquiry = useCallback((productInterest?: string) => {
+    setInquiryProduct(productInterest || 'General Consultation');
+    setModal('inquiry');
+  }, []);
+
   const handleAskAi = useCallback((prompt?: string) => {
     setAiOpen(true);
-    if (prompt) {
-      setQueuedPrompt(prompt);
-    }
+    if (prompt) setQueuedPrompt(prompt);
   }, []);
 
   const handleConsumePrompt = useCallback(() => {
     setQueuedPrompt(null);
   }, []);
 
-  const handleOpenDemo = useCallback((tour?: DemoTourItem) => {
-    if (tour) setSelectedTour(tour);
-    setModal('demo');
-  }, []);
+  const activeProduct =
+    route.page === 'product'
+      ? SITE_CONFIG.products.find((p) => p.slug === route.slug) || SITE_CONFIG.products[0]
+      : null;
 
   return (
     <div id="app-shell">
       <Navbar
-        onOpenTrial={() => setModal('trial')}
-        onOpenDemo={() => handleOpenDemo()}
+        route={route}
+        onNavigate={navigate}
+        onOpenInquiry={handleOpenInquiry}
         onOpenSearch={() => setModal('search')}
         onOpenAi={handleAskAi}
       />
 
       <main>
-        <HeroSection
-          onOpenTrial={() => setModal('trial')}
-          onOpenDemo={handleOpenDemo}
-          onAskAi={handleAskAi}
-        />
+        {route.page === 'home' && (
+          <>
+            <HeroSection
+              onOpenInquiry={handleOpenInquiry}
+              onNavigate={navigate}
+              onAskAi={handleAskAi}
+            />
+            <ArchitectureAndProducts
+              onOpenInquiry={handleOpenInquiry}
+              onNavigate={navigate}
+              onAskAi={handleAskAi}
+            />
+            <TrustAndResources onNavigate={navigate} onAskAi={handleAskAi} />
+          </>
+        )}
 
-        <ArchitectureAndProducts
-          onOpenTrial={() => setModal('trial')}
-          onOpenDemo={() => handleOpenDemo()}
-          onAskAi={handleAskAi}
-        />
+        {route.page === 'products' && (
+          <ProductsPage onNavigate={navigate} onOpenInquiry={handleOpenInquiry} />
+        )}
 
-        <TrustAndResources
-          onOpenTrial={() => setModal('trial')}
-          onOpenDemo={() => handleOpenDemo()}
-          onAskAi={handleAskAi}
-        />
+        {route.page === 'product' && activeProduct && (
+          <ProductDetailPage
+            product={activeProduct}
+            onNavigate={navigate}
+            onAskAi={handleAskAi}
+          />
+        )}
+
+        {route.page === 'about' && (
+          <AboutPage onNavigate={navigate} onOpenInquiry={handleOpenInquiry} />
+        )}
+
+        {route.page === 'contact' && (
+          <ContactPage defaultProduct={route.productInterest} onNavigate={navigate} />
+        )}
+
+        {route.page === 'privacy' && <PrivacyPolicyPage onNavigate={navigate} />}
+        {route.page === 'terms' && <TermsPage onNavigate={navigate} />}
       </main>
+
+      <Footer onNavigate={navigate} onOpenInquiry={handleOpenInquiry} />
 
       <AiAssistantWidget
         isOpen={aiOpen}
         onToggle={setAiOpen}
         externalPrompt={queuedPrompt}
         onConsumeExternalPrompt={handleConsumePrompt}
-        onOpenTrial={() => setModal('trial')}
-        onOpenDemo={() => handleOpenDemo()}
+        onOpenInquiry={handleOpenInquiry}
+        onNavigate={navigate}
       />
 
       <Modals
         modal={modal}
-        selectedTour={selectedTour}
+        defaultProduct={inquiryProduct}
         onClose={() => setModal(null)}
-        onSwitchModal={setModal}
-        onAskAi={handleAskAi}
+        onNavigate={navigate}
       />
     </div>
   );
