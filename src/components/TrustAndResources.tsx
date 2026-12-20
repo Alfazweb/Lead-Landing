@@ -29,7 +29,7 @@ export function TrustAndResources({ onNavigate }: TrustAndResourcesProps) {
           <div style={{ textAlign: 'center', maxWidth: 820, margin: '0 auto 42px' }}>
             <span className="section-eyebrow-cyan">WHY BUSINESSES TRUST {SITE_CONFIG.brand.name.toUpperCase()}</span>
             <h2 style={{ color: '#fff', fontSize: 'clamp(1.85rem, 3vw, 2.6rem)', margin: '10px 0 12px' }}>
-              Move from owner-dependent firefighting to AI-Autopilot execution
+              Move from owner-dependent firefighting to Global AI execution
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: 16.5, margin: 0 }}>
               Protect every rupee of marketing spend with rapid AI conversations, smart payment

@@ -18,22 +18,50 @@ export function Footer({ onNavigate, onOpenInquiry }: FooterProps) {
             type="button"
             className="brand-logo-btn"
             onClick={() => onNavigate('/')}
-            style={{ marginBottom: 14 }}
+            style={{ marginBottom: 14, gap: 10 }}
           >
             {!logoErr ? (
-              <img
-                src={SITE_CONFIG.brand.logoPath}
-                alt={SITE_CONFIG.brand.name}
-                onError={() => setLogoErr(true)}
-                style={{ height: 48, width: 'auto', objectFit: 'contain' }}
-              />
-            ) : (
-              <strong style={{ fontSize: 20, color: '#032d60' }}>{SITE_CONFIG.brand.name}</strong>
-            )}
+              <span
+                style={{
+                  width: 40,
+                  height: 40,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  overflow: 'hidden',
+                  borderRadius: 10,
+                  flexShrink: 0,
+                }}
+              >
+                <img
+                  src={SITE_CONFIG.brand.logoPath}
+                  alt="Global AI"
+                  onError={() => setLogoErr(true)}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    transform: 'scale(1.04)',
+                    mixBlendMode: 'multiply',
+                  }}
+                />
+              </span>
+            ) : null}
+            <strong
+              style={{
+                fontSize: 20,
+                fontWeight: 800,
+                color: '#032d60',
+                fontFamily: 'var(--font-display)',
+                letterSpacing: '-0.03em',
+              }}
+            >
+              Global <span style={{ color: '#022ac0' }}>AI</span>
+            </strong>
           </button>
 
           <p style={{ fontSize: 14, color: '#536275', maxWidth: 300, margin: '0 0 16px' }}>
-            Trusted AI business autopilot systems connecting Meta Ads, Razorpay, WhatsApp AI,
+            Global AI business automation systems connecting Meta Ads, Google Meet tracking, Razorpay, WhatsApp AI,
             Recovery Calling, CRM, and Team Accountability.
           </p>
 

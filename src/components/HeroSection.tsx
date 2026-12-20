@@ -26,7 +26,7 @@ export function HeroSection({ onOpenInquiry, onNavigate, onAskAi }: HeroSectionP
       <div className="container">
         <div className="hero-eyebrow-pill">
           <Sparkles size={14} />
-          <span>{SITE_CONFIG.brand.name} • Trusted AI Business Autopilot Suite</span>
+          <span>Global AI • Trusted Enterprise Automation Suite</span>
         </div>
 
         <h1 className="royal-hero-headline">

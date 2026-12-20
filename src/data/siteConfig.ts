@@ -71,7 +71,7 @@ export const SITE_CONFIG = {
 
   hero: {
     headlineTop: 'Put your business on',
-    headlineHighlight: 'AI Autopilot',
+    headlineHighlight: 'Global AI',
     subtitle:
       'Unify Meta Ads, Razorpay, WhatsApp AI Agents, Dead-Lead AI Calling Recovery, CRM, and Team Accountability into one trusted operating system — built for ambitious businesses with zero coding required.',
     primaryCta: 'Request Free Consultation',
@@ -97,8 +97,8 @@ export const SITE_CONFIG = {
       gradient: 'linear-gradient(135deg, #001c80 0%, #0333b8 55%, #0663e8 100%)',
       highlights: [
         'Meta + Razorpay + WhatsApp',
-        'AI Owner WhatsApp Updates',
-        'AI Dead-Lead Recovery Calls',
+        'Google Meet Auto-Tracking',
+        'AI Owner & Recovery Calls',
       ],
       metrics: [
         { label: 'Lead Response Time', value: '<10s' },
@@ -133,9 +133,9 @@ export const SITE_CONFIG = {
             'Founders get instant WhatsApp summaries and can ask anytime for today’s sales, new leads, recovered payments, pending follow-ups, and campaign performance.',
         },
         {
-          title: '6. One-Click CRM & Pipeline Visibility',
+          title: '6. Google Meet Auto-Tracking & Re-Join AI',
           detail:
-            'Every chat, call recording, payment state, and recovery attempt is logged automatically inside your pipeline and ready to sync with your existing ERP.',
+            'Automatically sends Google Meet links on WhatsApp & email, tracks exactly how many leads joined vs. missed, and lets AI politely call and message no-shows to bring them back into the session.',
         },
       ],
       capabilities: [
@@ -160,16 +160,16 @@ export const SITE_CONFIG = {
           desc: 'Automated payment link delivery, instant status webhooks, receipt triggers, and failed-payment retries.',
         },
         {
-          title: 'Smart Follow-Up Cadences',
-          desc: 'Coordinated WhatsApp, Call, and Email sequences that ensure no high-intent prospect is ever forgotten.',
+          title: 'Google Meet Auto-Link & Tracking',
+          desc: 'Sends Google Meet invites automatically, checks live join vs. missed count, and triggers AI rejoin calls for no-shows.',
         },
       ],
-      integrations: ['Meta Lead Ads', 'Razorpay', 'WhatsApp Business API', 'AI Voice Telephony', 'Google Ads', 'CRM & Webhooks'],
+      integrations: ['Meta Lead Ads', 'Google Meet', 'Razorpay', 'WhatsApp Business API', 'AI Voice Telephony', 'CRM & Webhooks'],
       idealFor: ['D2C & E-Commerce Brands', 'Coaches & EdTech', 'Clinics & Healthcare', 'Real Estate & B2B Sales', 'High-Volume Ad Spenders'],
       visualTitle: 'LeadClose AI • Live Revenue Command',
       visualRows: [
         { label: 'Meta Ads Inbound', value: 'Captured & routed in <3 seconds', status: 'Synced' },
-        { label: 'AI Customer WhatsApp', value: 'Answering & sending Razorpay link', status: 'Closing' },
+        { label: 'Google Meet Tracker', value: 'Auto link + no-show AI rejoin', status: 'Tracking' },
         { label: 'AI Recovery Calling', value: 'Auto-calling failed & dead leads', status: 'Recovering' },
         { label: 'AI Owner WhatsApp', value: 'Live sales & payment alerts sent', status: 'Reported' },
       ],
@@ -349,7 +349,7 @@ export const SITE_CONFIG = {
       metrics: [
         { label: 'Departments Unified', value: '5 Core' },
         { label: 'Revenue Leakage Stopped', value: '25–35%' },
-        { label: 'Operating Model', value: 'Autopilot' },
+        { label: 'Operating Model', value: 'Global AI' },
         { label: 'Custom Coding', value: 'Zero' },
       ],
       steps: [
@@ -379,7 +379,7 @@ export const SITE_CONFIG = {
         { label: '01 • Marketing & 02 • Sales', value: 'Lead capture -> AI close in <10s', status: 'Phase 1' },
         { label: '03 • Production & 04 • Ops', value: 'Order milestones + ERP sync', status: 'Phase 2' },
         { label: '05 • HR & Accountability', value: 'Attendance, tasks & audit logs', status: 'Phase 3' },
-        { label: 'Executive Governance', value: 'Exception-only founder briefings', status: 'Autopilot' },
+        { label: 'Executive Governance', value: 'Exception-only founder briefings', status: 'Global AI' },
       ],
     },
   ] as ProductItem[],
@@ -432,16 +432,16 @@ export const SITE_CONFIG = {
         { tag: 'LEAK #1 • MISSED FOLLOW-UPS', title: '60% of inquiries die after day 2 without rapid response', cta: 'Fix with VoxDesk AI', slug: 'voxdesk-ai' },
         { tag: 'LEAK #2 • FAILED PAYMENTS', title: 'Cold leads & dropped checkouts recovered via AI calling', cta: 'Fix with LeadClose AI', slug: 'leadclose-ai' },
         { tag: 'LEAK #3 • ZERO VISIBILITY', title: 'Founders lack live sales & execution updates on WhatsApp', cta: 'Fix with CoreSync OS', slug: 'coresync-os' },
-        { tag: 'RESULT • AUTOPILOT', title: '25%–35% revenue protected with calmer team execution', cta: 'Talk to our team', slug: 'leadclose-ai' },
+        { tag: 'RESULT • GLOBAL AI', title: '25%–35% revenue protected with calmer team execution', cta: 'Talk to our team', slug: 'leadclose-ai' },
       ],
     },
     {
       id: 'transition',
-      label: 'Manual to AI Autopilot',
+      label: 'Manual to Global AI',
       cards: [
         { tag: 'STAGE 1 • MANUAL', title: 'Leads wait in spreadsheets while staff chases updates', cta: 'See DealFlow CRM', slug: 'dealflow-crm' },
         { tag: 'STAGE 2 • CONNECTED', title: 'Meta, Razorpay & WhatsApp sync into one live pipeline', cta: 'See LeadClose AI', slug: 'leadclose-ai' },
-        { tag: 'STAGE 3 • AUTOPILOT', title: 'AI handles chats, recovery calls & owner briefings 24/7', cta: 'See VoxDesk AI', slug: 'voxdesk-ai' },
+        { tag: 'STAGE 3 • GLOBAL AI', title: 'AI handles chats, recovery calls & owner briefings 24/7', cta: 'See VoxDesk AI', slug: 'voxdesk-ai' },
         { tag: 'RULE • START FOCUSED', title: 'Deploy one high-impact workflow first, then expand across teams', cta: 'See CoreSync OS', slug: 'coresync-os' },
       ],
     },

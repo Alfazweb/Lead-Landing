@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { EcosystemMarquee } from './components/EcosystemMarquee';
+import { SolutionFinder } from './components/SolutionFinder';
+import { AutomationHubMap } from './components/AutomationHubMap';
+import { IndustryPlaybooks } from './components/IndustryPlaybooks';
+import { RevenueLeakCalculator } from './components/RevenueLeakCalculator';
+import { BeforeAfterSection } from './components/BeforeAfterSection';
+import { StickyLeadBar } from './components/StickyLeadBar';
 import { ArchitectureAndProducts } from './components/ArchitectureAndProducts';
 import { TrustAndResources } from './components/TrustAndResources';
 import { Footer } from './components/Footer';
@@ -67,6 +74,25 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  useEffect(() => {
+    const onMouseLeave = (e: MouseEvent) => {
+      if (e.clientY > 12 || window.innerWidth < 1024) return;
+      try {
+        if (sessionStorage.getItem('gaa_exit_shown')) return;
+        sessionStorage.setItem('gaa_exit_shown', '1');
+      } catch {
+        return;
+      }
+      setModal((prev) => {
+        if (prev) return prev;
+        setInquiryProduct('General Consultation (Exit Offer)');
+        return 'inquiry';
+      });
+    };
+    document.addEventListener('mouseleave', onMouseLeave);
+    return () => document.removeEventListener('mouseleave', onMouseLeave);
+  }, []);
+
   const handleOpenInquiry = useCallback((productInterest?: string) => {
     setInquiryProduct(productInterest || 'General Consultation');
     setModal('inquiry');
@@ -80,6 +106,39 @@ export function App() {
   const handleConsumePrompt = useCallback(() => {
     setQueuedPrompt(null);
   }, []);
+
+  useEffect(() => {
+    const metaDesc = document.querySelector('meta[name="description"]');
+    let title = 'Global AI — Autonomous Lead-to-Payment, Voice, CRM & Business Automation';
+    let desc =
+      'Global AI automates revenue, sales, Google Meet tracking, WhatsApp closing, Razorpay payment recovery, AI calling, employee task accountability, and CRM/ERP sync worldwide.';
+
+    if (route.page === 'products') {
+      title = '5 AI Products — LeadClose AI, VoxDesk AI, OpsTrack AI, DealFlow CRM & CoreSync OS | Global AI';
+      desc = 'Explore all 5 connected Global AI products built for India and global businesses.';
+    } else if (route.page === 'product') {
+      const p = SITE_CONFIG.products.find((item) => item.slug === route.slug);
+      if (p) {
+        title = `${p.name} — ${p.tagline} | Global AI`;
+        desc = p.summary;
+      }
+    } else if (route.page === 'about') {
+      title = 'About Global AI — Enterprise Business Automation Suite';
+      desc = 'Learn how Global AI connects Meta, Google Meet, Razorpay, WhatsApp, Voice, CRM, and ERP systems for global growth.';
+    } else if (route.page === 'contact') {
+      title = 'Contact Global AI — Request a Free Custom Consultation';
+      desc = 'Submit your company details (company email or Gmail accepted) for a tailored Global AI walkthrough.';
+    } else if (route.page === 'privacy') {
+      title = 'Privacy Policy | Global AI';
+      desc = 'Privacy Policy and data protection commitments for Global AI.';
+    } else if (route.page === 'terms') {
+      title = 'Terms & Conditions | Global AI';
+      desc = 'Terms and Conditions governing the use of Global AI software and services.';
+    }
+
+    document.title = title;
+    if (metaDesc) metaDesc.setAttribute('content', desc);
+  }, [route]);
 
   const activeProduct =
     route.page === 'product'
@@ -104,6 +163,21 @@ export function App() {
               onNavigate={navigate}
               onAskAi={handleAskAi}
             />
+            <EcosystemMarquee />
+            <SolutionFinder
+              onNavigate={navigate}
+              onOpenInquiry={handleOpenInquiry}
+            />
+            <AutomationHubMap
+              onNavigate={navigate}
+              onOpenInquiry={handleOpenInquiry}
+            />
+            <IndustryPlaybooks
+              onNavigate={navigate}
+              onOpenInquiry={handleOpenInquiry}
+            />
+            <RevenueLeakCalculator onOpenInquiry={handleOpenInquiry} />
+            <BeforeAfterSection onOpenInquiry={handleOpenInquiry} />
             <ArchitectureAndProducts
               onOpenInquiry={handleOpenInquiry}
               onNavigate={navigate}
@@ -138,6 +212,8 @@ export function App() {
       </main>
 
       <Footer onNavigate={navigate} onOpenInquiry={handleOpenInquiry} />
+
+      <StickyLeadBar onOpenInquiry={handleOpenInquiry} />
 
       <AiAssistantWidget
         isOpen={aiOpen}

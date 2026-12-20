@@ -24,6 +24,7 @@ export function LeadForm({
   const [email, setEmail] = useState('');
   const [turnover, setTurnover] = useState('');
   const [productInterest, setProductInterest] = useState(defaultProduct);
+  const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -57,6 +58,7 @@ export function LeadForm({
       turnover,
       productInterest,
       sourcePage,
+      honeypot,
     });
     setSubmitting(false);
 
@@ -109,6 +111,17 @@ export function LeadForm({
 
   return (
     <form className={`lead-form ${compact ? 'lead-form-compact' : ''}`} onSubmit={handleSubmit} noValidate>
+      {/* Hidden honeypot anti-spam trap */}
+      <input
+        type="text"
+        name="website"
+        value={honeypot}
+        onChange={(e) => setHoneypot(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+      />
       <div className="lead-form-grid">
         <label className="form-field">
           <span>Company Name *</span>
@@ -184,6 +197,11 @@ export function LeadForm({
             onChange={(e) => setProductInterest(e.target.value)}
             className="form-input"
           >
+            {defaultProduct &&
+              defaultProduct !== 'General Consultation' &&
+              !SITE_CONFIG.products.some((p) => p.name === defaultProduct) && (
+                <option value={defaultProduct}>{defaultProduct}</option>
+              )}
             <option value="General Consultation">General Consultation (All 5 Products)</option>
             {SITE_CONFIG.products.map((p) => (
               <option key={p.id} value={p.name}>

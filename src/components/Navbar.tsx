@@ -51,19 +51,47 @@ export function Navbar({ route, onNavigate, onOpenInquiry, onOpenSearch, onOpenA
             className="brand-logo-btn"
             onClick={() => go('/')}
             aria-label={SITE_CONFIG.brand.name}
+            style={{ gap: 10 }}
           >
             {!logoError ? (
-              <img
-                src={SITE_CONFIG.brand.logoPath}
-                alt={SITE_CONFIG.brand.name}
-                onError={() => setLogoError(true)}
-                style={{ height: 42, width: 'auto', display: 'block', objectFit: 'contain' }}
-              />
-            ) : (
-              <strong style={{ fontSize: 17, color: '#032d60', fontFamily: 'var(--font-display)' }}>
-                {SITE_CONFIG.brand.name}
-              </strong>
-            )}
+              <span
+                style={{
+                  width: 38,
+                  height: 38,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  overflow: 'hidden',
+                  borderRadius: 9,
+                  flexShrink: 0,
+                }}
+              >
+                <img
+                  src={SITE_CONFIG.brand.logoPath}
+                  alt="Global AI"
+                  onError={() => setLogoError(true)}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    transform: 'scale(1.04)',
+                    mixBlendMode: 'multiply',
+                  }}
+                />
+              </span>
+            ) : null}
+            <strong
+              style={{
+                fontSize: 19,
+                fontWeight: 800,
+                color: '#032d60',
+                fontFamily: 'var(--font-display)',
+                letterSpacing: '-0.03em',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Global <span style={{ color: '#022ac0' }}>AI</span>
+            </strong>
           </button>
 
           <ul className="nav-links">
@@ -167,7 +195,7 @@ export function Navbar({ route, onNavigate, onOpenInquiry, onOpenSearch, onOpenA
 
           <button
             type="button"
-            className="btn btn-pill-green"
+            className="btn btn-pill-green nav-cta-btn"
             onClick={() => onOpenInquiry('General Consultation')}
           >
             Book Consultation
