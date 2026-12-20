@@ -171,8 +171,8 @@ export function AiAssistantWidget({
           onClick={() => onToggle(true)}
           aria-label={`Ask ${SITE_CONFIG.brand.aiAssistantName}`}
         >
-          <Sparkles size={17} />
-          <span>Ask {SITE_CONFIG.brand.aiAssistantName}</span>
+          <Sparkles size={18} />
+          <span className="ai-fab-label">Ask {SITE_CONFIG.brand.aiAssistantName}</span>
         </button>
       </div>
     );

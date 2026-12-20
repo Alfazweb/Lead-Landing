@@ -56,7 +56,7 @@ export const SITE_CONFIG = {
     shortName: 'Global Ai Ayurrishi',
     logoPath: '/global-ai-ayurrishi-logo.jpg',
     phone: '+91 9310256515',
-    phoneRaw: '9310256515',
+    phoneRaw: '+919310256515',
     whatsappUrl: 'https://wa.me/919310256515',
     email: 'Globalaiayurrishi@gmail.com',
     aiAssistantName: 'Ayurrishi AI',

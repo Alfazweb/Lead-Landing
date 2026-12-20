@@ -155,23 +155,21 @@ export function Navbar({ route, onNavigate, onOpenInquiry, onOpenSearch, onOpenA
         <div className="nav-right">
           <a
             href={`tel:${SITE_CONFIG.brand.phoneRaw}`}
-            className="nav-contact-hide"
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-end',
-              fontSize: 12.5,
-              lineHeight: 1.25,
-              color: '#032d60',
-              textDecoration: 'none',
-              padding: '2px 4px',
-              whiteSpace: 'nowrap',
-            }}
+            className="nav-phone-link nav-contact-hide"
           >
             <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4, color: '#0176d3' }}>
               <Phone size={12} /> Call Us
             </span>
             <span style={{ fontWeight: 700 }}>{SITE_CONFIG.brand.phone}</span>
+          </a>
+
+          <a
+            href={`tel:${SITE_CONFIG.brand.phoneRaw}`}
+            className="icon-btn mobile-only"
+            aria-label="Call Global AI"
+            style={{ background: '#eaf5fe', color: '#022ac0' }}
+          >
+            <Phone size={17} />
           </a>
 
           <button
@@ -195,7 +193,7 @@ export function Navbar({ route, onNavigate, onOpenInquiry, onOpenSearch, onOpenA
 
           <button
             type="button"
-            className="btn btn-pill-green nav-cta-btn"
+            className="btn btn-pill-green nav-cta-btn nav-contact-hide"
             onClick={() => onOpenInquiry('General Consultation')}
           >
             Book Consultation

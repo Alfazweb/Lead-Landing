@@ -3582,3 +3582,150 @@ body {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Clean Phone-First Overrides (fixes inline override, overlap & clutter)
+   ========================================================================== */
+.nav-phone-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 12.5px;
+  line-height: 1.25;
+  color: #032d60;
+  text-decoration: none;
+  padding: 2px 4px;
+  white-space: nowrap;
+}
+
+.hero-sub-mobile,
+.mobile-only-inline {
+  display: none;
+}
+
+.desktop-only-inline {
+  display: inline;
+}
+
+@media (max-width: 1024px) {
+  .nav-contact-hide,
+  .nav-phone-link {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Spacious native-app navbar: Logo + Global AI on left | Call Icon + Menu on right */
+  .navbar-inner {
+    height: 62px !important;
+    padding: 0 14px !important;
+  }
+
+  .nav-right {
+    gap: 8px !important;
+  }
+
+  /* Shorter, cleaner Hero copy */
+  .hero-sub-desktop,
+  .desktop-only-inline,
+  .hero-logos-band,
+  .eco-row-desktop-only,
+  .mobile-hide-section,
+  .ecosystem-sky-band,
+  .ba-section,
+  .hub-timeline-wrap {
+    display: none !important;
+  }
+
+  .hero-sub-mobile,
+  .mobile-only-inline {
+    display: block;
+  }
+
+  .royal-hero-band {
+    padding: 28px 0 60px !important;
+  }
+
+  .royal-hero-headline {
+    font-size: clamp(1.9rem, 8.2vw, 2.4rem) !important;
+    margin-bottom: 10px !important;
+  }
+
+  .royal-hero-sub.hero-sub-mobile {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 18px !important;
+    max-width: 340px;
+  }
+
+  .hero-showcase-title {
+    margin-top: 4px;
+    margin-bottom: 12px !important;
+    font-size: 1.15rem !important;
+  }
+
+  /* Cleaner Ecosystem section header on phone */
+  .eco-marquee-head h2 {
+    font-size: 1.25rem !important;
+  }
+
+  .eco-marquee-head p,
+  .eco-disclaimer {
+    display: none !important;
+  }
+
+  /* Keep AI Hub Map super crisp & scannable */
+  .hub-map-header p {
+    font-size: 13.5px !important;
+  }
+
+  .hub-node-text span {
+    display: none;
+  }
+
+  /* Compact Icon-Only AI FAB — never overlaps buttons or copy! */
+  .ai-fab-wrap {
+    right: 12px !important;
+    bottom: 74px !important;
+  }
+
+  .ai-fab-btn {
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    box-shadow: 0 8px 20px rgba(2, 42, 192, 0.42) !important;
+  }
+
+  .ai-fab-label {
+    display: none !important;
+  }
+
+  /* Compact Product Cards stack (no giant dark walls) */
+  .sticky-system-card .system-visual-box {
+    display: none;
+  }
+
+  .sticky-system-card {
+    padding: 18px 16px 20px !important;
+  }
+
+  .sticky-system-card h3 {
+    font-size: 1.35rem !important;
+  }
+
+  .sticky-system-card p {
+    font-size: 14px !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* Compact Industry & Calculator spacing */
+  .finder-head p {
+    font-size: 13.5px !important;
+  }
+
+  .calc-note {
+    display: none;
+  }
+}

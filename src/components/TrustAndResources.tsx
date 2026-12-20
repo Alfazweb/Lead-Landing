@@ -109,7 +109,7 @@ export function TrustAndResources({ onNavigate }: TrustAndResourcesProps) {
       </section>
 
       {/* Deep Dive Tabs */}
-      <section style={{ padding: '76px 0', background: '#032d60', color: '#fff' }}>
+      <section className="mobile-hide-section" style={{ padding: '76px 0', background: '#032d60', color: '#fff' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: 28 }}>
             <h2 style={{ color: '#fff', fontSize: 'clamp(1.75rem, 2.8vw, 2.4rem)', marginBottom: 20 }}>

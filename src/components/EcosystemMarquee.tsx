@@ -70,7 +70,7 @@ export function EcosystemMarquee() {
         </div>
       </div>
 
-      <div className="eco-marquee-viewport" style={{ marginTop: 14 }}>
+      <div className="eco-marquee-viewport eco-row-desktop-only" style={{ marginTop: 14 }}>
         <div className="eco-marquee-track eco-scroll-right">
           {row2.map((brand, idx) => (
             <BrandTile key={`r2-${brand.name}-${idx}`} brand={brand} />

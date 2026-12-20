@@ -34,7 +34,10 @@ export function HeroSection({ onOpenInquiry, onNavigate, onAskAi }: HeroSectionP
           <strong className="royal-hero-cyan">{SITE_CONFIG.hero.headlineHighlight}</strong>
         </h1>
 
-        <p className="royal-hero-sub">{SITE_CONFIG.hero.subtitle}</p>
+        <p className="royal-hero-sub hero-sub-desktop">{SITE_CONFIG.hero.subtitle}</p>
+        <p className="royal-hero-sub hero-sub-mobile">
+          Meta Ads, Google Meet tracking, WhatsApp AI, Razorpay recovery &amp; CRM — automated in one clean system.
+        </p>
 
         <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 14, marginBottom: 42 }}>
           <button
@@ -55,13 +58,15 @@ export function HeroSection({ onOpenInquiry, onNavigate, onAskAi }: HeroSectionP
         </div>
 
         <h2
+          className="hero-showcase-title"
           style={{
             color: '#ffffff',
-            fontSize: 'clamp(1.35rem, 2.3vw, 1.95rem)',
-            marginBottom: 20,
+            fontSize: 'clamp(1.25rem, 2.3vw, 1.95rem)',
+            marginBottom: 18,
           }}
         >
-          5 Purpose-Built AI Products — Click any product to inspect how it works
+          <span className="desktop-only-inline">5 Purpose-Built AI Products — Click any product to inspect how it works</span>
+          <span className="mobile-only-inline">Explore Our 5 AI Products</span>
         </h2>
 
         {/* Interactive Glassframe 5-Product Showcase */}
