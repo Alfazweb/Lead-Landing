@@ -34,6 +34,7 @@ export interface ProductItem {
 
 export type PageRoute =
   | { page: 'home' }
+  | { page: 'workshop' }
   | { page: 'products' }
   | { page: 'product'; slug: string }
   | { page: 'about' }
@@ -52,15 +53,16 @@ export const TURNOVER_OPTIONS = [
 
 export const SITE_CONFIG = {
   brand: {
-    name: 'Global Ai Ayurrishi',
-    shortName: 'Global Ai Ayurrishi',
-    logoPath: '/global-ai-ayurrishi-logo.jpg',
+    name: 'Growthryx',
+    shortName: 'Growthryx',
+    domain: 'https://www.growthryx.com',
+    logoPath: '/icon-192.png',
     phone: '+91 9310256515',
     phoneRaw: '+919310256515',
     whatsappUrl: 'https://wa.me/919310256515',
-    email: 'Globalaiayurrishi@gmail.com',
-    aiAssistantName: 'Ayurrishi AI',
-    location: 'Serving India & Global Businesses Worldwide',
+    email: 'hello@growthryx.com',
+    aiAssistantName: 'Growthryx AI',
+    location: 'New Delhi, India • Serving Founders Worldwide',
     hours: 'Mon – Sat • 9:30 AM – 7:30 PM IST',
     // Deployed Google Apps Script Web App URL (overridable via VITE_GOOGLE_SHEET_WEBHOOK_URL)
     googleSheetWebhookUrl:
@@ -70,12 +72,12 @@ export const SITE_CONFIG = {
   },
 
   hero: {
-    headlineTop: 'Put your business on',
-    headlineHighlight: 'Global AI',
+    headlineTop: 'Do You Want to',
+    headlineHighlight: 'Scale Your Business?',
     subtitle:
-      'Unify Meta Ads, Razorpay, WhatsApp AI Agents, Dead-Lead AI Calling Recovery, CRM, and Team Accountability into one trusted operating system — built for ambitious businesses with zero coding required.',
-    primaryCta: 'Request Free Consultation',
-    secondaryCta: 'Explore All 5 Products',
+      'Stop being the bottleneck in your own company. Growthryx gives founders the proven systems, 2-day scaling workshops, and AI automation suite that turn referrals and manual hustle into predictable revenue.',
+    primaryCta: 'Book Your Scaling Call',
+    secondaryCta: 'Explore the 2-Day Workshop',
   },
 
   products: [
@@ -465,8 +467,8 @@ export const SITE_CONFIG = {
       a: 'No. We embed AI directly into the channels your staff and customers already trust — WhatsApp, phone calls, email, and simple visual pipelines — with zero coding required.',
     },
     {
-      q: 'How can I reach Global Ai Ayurrishi directly?',
-      a: 'Call or WhatsApp us at +91 9310256515, email Globalaiayurrishi@gmail.com, or submit the quick consultation form on our Contact page.',
+      q: 'How can I reach Growthryx directly?',
+      a: 'Call or WhatsApp us at +91 9310256515, email hello@growthryx.com, or submit the quick consultation form on our Contact page.',
     },
   ],
 };

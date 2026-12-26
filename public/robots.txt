@@ -1,4 +1,4 @@
-# Global AI — Crawler & AI Search Discovery Policy
+# Growthryx — Crawler & AI Search Discovery Policy
 User-agent: *
 Allow: /
 
@@ -31,4 +31,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://REPLACE-WITH-YOUR-LIVE-DOMAIN.com/sitemap.xml
+Sitemap: https://www.growthryx.com/sitemap.xml

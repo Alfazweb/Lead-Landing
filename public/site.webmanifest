@@ -1,6 +1,6 @@
 {
-  "name": "Global AI — Global Ai Ayurrishi",
-  "short_name": "Global AI",
+  "name": "Growthryx",
+  "short_name": "Growthryx",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#022ac0",
-  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "background_color": "#faf7f0",
   "display": "standalone"
 }

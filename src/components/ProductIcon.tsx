@@ -41,19 +41,19 @@ const BOX_SIZE = {
 
 const VARIANT_STYLE: Record<NonNullable<ProductIconProps['variant']>, React.CSSProperties> = {
   light: {
-    background: 'linear-gradient(135deg, #eaf5fe 0%, #dbeafe 100%)',
-    border: '1px solid rgba(1, 118, 211, 0.22)',
-    color: '#022ac0',
+    background: '#f4ede0',
+    border: '1px solid #e6dfd0',
+    color: '#0f172a',
   },
   solid: {
-    background: 'linear-gradient(135deg, #022ac0 0%, #0176d3 100%)',
-    border: '1px solid rgba(255, 255, 255, 0.16)',
-    color: '#ffffff',
+    background: '#0f172a',
+    border: '1px solid #0f172a',
+    color: '#e5c163',
   },
   glass: {
     background: 'rgba(255, 255, 255, 0.14)',
     border: '1px solid rgba(255, 255, 255, 0.28)',
-    color: '#08e3cc',
+    color: '#e5c163',
     backdropFilter: 'blur(8px)',
   },
 };

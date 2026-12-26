@@ -61,7 +61,7 @@ export function ProductDetailPage({ product, onNavigate, onAskAi }: ProductDetai
                   className="btn btn-pill-glass"
                   onClick={() => onAskAi(`Explain how ${product.name} works and what integrations it uses.`)}
                 >
-                  Ask Ayurrishi AI
+                  Ask Growthryx AI
                 </button>
               </div>
             </div>

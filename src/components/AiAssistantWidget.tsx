@@ -215,7 +215,7 @@ export function AiAssistantWidget({
                   id: 'welcome-reset',
                   role: 'assistant',
                   trace: 'Session Reset',
-                  text: 'How can Global Ai Ayurrishi help automate your business today?',
+                  text: 'How can Growthryx help scale and automate your business today?',
                 },
               ])
             }
@@ -273,7 +273,7 @@ export function AiAssistantWidget({
         {typing && (
           <div className="agent-bubble-bot">
             <div style={{ fontSize: 11.5, color: '#0176d3', fontWeight: 600, marginBottom: 4 }}>
-              Ayurrishi AI is typing...
+              Growthryx AI is typing...
             </div>
             <div className="typing-dots">
               <span />

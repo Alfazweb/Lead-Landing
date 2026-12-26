@@ -31,7 +31,7 @@ export function Modals({ modal, defaultProduct, onClose, onNavigate }: ModalsPro
       path: '/products',
     },
     {
-      title: 'About Global Ai Ayurrishi',
+      title: 'About Growthryx',
       desc: 'Our mission, trust philosophy, and 5-product ecosystem',
       category: 'Page',
       path: '/about',

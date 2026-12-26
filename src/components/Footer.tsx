@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
+import { GrowthryxLogo } from './GrowthryxLogo';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -8,8 +8,6 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate, onOpenInquiry }: FooterProps) {
-  const [logoErr, setLogoErr] = useState(false);
-
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -18,51 +16,14 @@ export function Footer({ onNavigate, onOpenInquiry }: FooterProps) {
             type="button"
             className="brand-logo-btn"
             onClick={() => onNavigate('/')}
-            style={{ marginBottom: 14, gap: 10 }}
+            style={{ marginBottom: 14 }}
           >
-            {!logoErr ? (
-              <span
-                style={{
-                  width: 40,
-                  height: 40,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  overflow: 'hidden',
-                  borderRadius: 10,
-                  flexShrink: 0,
-                }}
-              >
-                <img
-                  src={SITE_CONFIG.brand.logoPath}
-                  alt="Global AI"
-                  onError={() => setLogoErr(true)}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    transform: 'scale(1.04)',
-                    mixBlendMode: 'multiply',
-                  }}
-                />
-              </span>
-            ) : null}
-            <strong
-              style={{
-                fontSize: 20,
-                fontWeight: 800,
-                color: '#032d60',
-                fontFamily: 'var(--font-display)',
-                letterSpacing: '-0.03em',
-              }}
-            >
-              Global <span style={{ color: '#022ac0' }}>AI</span>
-            </strong>
+            <GrowthryxLogo />
           </button>
 
           <p style={{ fontSize: 14, color: '#536275', maxWidth: 300, margin: '0 0 16px' }}>
-            Global AI business automation systems connecting Meta Ads, Google Meet tracking, Razorpay, WhatsApp AI,
-            Recovery Calling, CRM, and Team Accountability.
+            Growthryx helps founders scale past bottlenecks with executive workshops and 5 connected
+            AI business automation systems.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 14, marginBottom: 18 }}>
@@ -114,6 +75,9 @@ export function Footer({ onNavigate, onOpenInquiry }: FooterProps) {
           <ul className="footer-links">
             <li>
               <button type="button" onClick={() => onNavigate('/')}>Home</button>
+            </li>
+            <li>
+              <button type="button" onClick={() => onNavigate('/workshop')}>Scaling Workshop</button>
             </li>
             <li>
               <button type="button" onClick={() => onNavigate('/about')}>About Us</button>

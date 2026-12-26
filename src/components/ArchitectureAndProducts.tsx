@@ -258,7 +258,7 @@ export function ArchitectureAndProducts({
                     className="btn btn-pill-glass btn-sm"
                     onClick={() => onAskAi('How does LeadClose AI recover dead and failed leads?')}
                   >
-                    Ask Ayurrishi AI
+                    Ask Growthryx AI
                   </button>
                 </div>
               </div>

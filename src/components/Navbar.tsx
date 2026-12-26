@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, ChevronDown, Mail, Menu, Phone, Search, Sparkles, X } from 'lucide-react';
 import { PageRoute, SITE_CONFIG } from '../data/siteConfig';
 import { ProductIcon } from './ProductIcon';
+import { GrowthryxLogo } from './GrowthryxLogo';
 
 interface NavbarProps {
   route: PageRoute;
@@ -15,7 +16,6 @@ export function Navbar({ route, onNavigate, onOpenInquiry, onOpenSearch, onOpenA
   const [productsMenuOpen, setProductsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [logoError, setLogoError] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -51,47 +51,8 @@ export function Navbar({ route, onNavigate, onOpenInquiry, onOpenSearch, onOpenA
             className="brand-logo-btn"
             onClick={() => go('/')}
             aria-label={SITE_CONFIG.brand.name}
-            style={{ gap: 10 }}
           >
-            {!logoError ? (
-              <span
-                style={{
-                  width: 38,
-                  height: 38,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  overflow: 'hidden',
-                  borderRadius: 9,
-                  flexShrink: 0,
-                }}
-              >
-                <img
-                  src={SITE_CONFIG.brand.logoPath}
-                  alt="Global AI"
-                  onError={() => setLogoError(true)}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    transform: 'scale(1.04)',
-                    mixBlendMode: 'multiply',
-                  }}
-                />
-              </span>
-            ) : null}
-            <strong
-              style={{
-                fontSize: 19,
-                fontWeight: 800,
-                color: '#032d60',
-                fontFamily: 'var(--font-display)',
-                letterSpacing: '-0.03em',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              Global <span style={{ color: '#022ac0' }}>AI</span>
-            </strong>
+            <GrowthryxLogo />
           </button>
 
           <ul className="nav-links">
@@ -102,6 +63,15 @@ export function Navbar({ route, onNavigate, onOpenInquiry, onOpenSearch, onOpenA
                 onClick={() => go('/')}
               >
                 Home
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                className={`nav-item-btn ${route.page === 'workshop' ? 'active' : ''}`}
+                onClick={() => go('/workshop')}
+              >
+                Workshop
               </button>
             </li>
             <li>
@@ -186,7 +156,7 @@ export function Navbar({ route, onNavigate, onOpenInquiry, onOpenSearch, onOpenA
             href={`mailto:${SITE_CONFIG.brand.email}`}
             className="icon-btn nav-contact-hide"
             title={SITE_CONFIG.brand.email}
-            aria-label="Email Global Ai Ayurrishi"
+            aria-label="Email Growthryx"
           >
             <Mail size={18} />
           </a>
