@@ -28,6 +28,7 @@ import {
 import { SITE_CONFIG } from '../data/siteConfig';
 import { BookingWidget } from './BookingWidget';
 import { ProductDetailView } from './ProductDetailView';
+import { GrowthryxRoadmapSection } from './GrowthryxRoadmapSection';
 
 type PageKey = 'home' | 'software' | 'product' | 'services' | 'workshop' | 'results' | 'company';
 
@@ -659,7 +660,7 @@ export function GrowthryxSite() {
             <section className="bright-hero">
               <div className="wrap bright-hero-inner">
                 <h1 className="bh-h1">
-                  Grow faster without <span className="bh-accent">the bottlenecks.</span>
+                  Do You Want to <span className="bh-accent">Scale Your Business?</span>
                 </h1>
 
                 {/* 6-Image Center-Zoom Continuous Carousel on White Stripe (Desktop + Mobile!) */}
@@ -765,6 +766,9 @@ export function GrowthryxSite() {
                 </div>
               </div>
             </section>
+
+            {/* UNIVERSAL AUTOMATION ROADMAP + CLIENT BLUEPRINTS */}
+            <GrowthryxRoadmapSection onBookRoadmap={(interest) => scrollToBook(interest)} />
 
             {/* 3-STEP HOW IT WORKS */}
             <section className="band-white">
