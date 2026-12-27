@@ -100,14 +100,14 @@ const SERVICES_LIST = [
 ];
 
 const LOCATIONS = [
-  { code: 'IN', iso: 'in', country: 'India', city: 'New Delhi HQ · +91 9310256515' },
-  { code: 'AE', iso: 'ae', country: 'United Arab Emirates', city: 'Dubai Advisory Desk' },
-  { code: 'GB', iso: 'gb', country: 'United Kingdom', city: 'London EMEA Office' },
-  { code: 'SG', iso: 'sg', country: 'Singapore', city: 'APAC Operations Hub' },
-  { code: 'US', iso: 'us', country: 'United States', city: 'San Francisco Desk' },
-  { code: 'AU', iso: 'au', country: 'Australia', city: 'Sydney Region' },
-  { code: 'CA', iso: 'ca', country: 'Canada', city: 'Toronto Desk' },
-  { code: 'DE', iso: 'de', country: 'Germany', city: 'Berlin EU Hub' },
+  { code: 'US', iso: 'us', country: 'United States', city: 'One World Trade Center, New York (HQ)' },
+  { code: 'IN', iso: 'in', country: 'India', city: 'New Delhi Center · +91 9310256515' },
+  { code: 'GB', iso: 'gb', country: 'United Kingdom', city: 'London EMEA Center' },
+  { code: 'AE', iso: 'ae', country: 'United Arab Emirates', city: 'Dubai Global Center' },
+  { code: 'SG', iso: 'sg', country: 'Singapore', city: 'Singapore APAC Center' },
+  { code: 'AU', iso: 'au', country: 'Australia', city: 'Sydney Center' },
+  { code: 'CA', iso: 'ca', country: 'Canada', city: 'Toronto Center' },
+  { code: 'DE', iso: 'de', country: 'Germany', city: 'Berlin EU Center' },
 ];
 
 const STACK_CAPABILITIES = [
@@ -291,6 +291,54 @@ const FAQS = [
   },
 ];
 
+/* Custom Brand Wordmark inspired by bold rising-X architecture: GROWTHRY / — SYSTEMS — + oversized Cobalt rising X with mini growth bars & circular eye emblem at peak */
+function GrowthryxWordmark({ light = false, giant = false }: { light?: boolean; giant?: boolean }) {
+  const ink = light ? '#ffffff' : '#0b0f19';
+  const cobalt = '#0052ff';
+  const cobaltBright = light ? '#4d8aff' : '#0052ff';
+  const bgCut = light ? '#0c0e13' : '#ffffff';
+  return (
+    <span className={`gx-wordmark-pro ${light ? 'light' : ''} ${giant ? 'giant' : ''}`}>
+      <span className="gx-wp-stack">
+        <span className="gx-wp-main">GROWTHRY</span>
+        <span className="gx-wp-sub">
+          <span className="gx-wp-rule" aria-hidden="true" />
+          <span className="gx-wp-sub-text">AI SYSTEMS</span>
+          <span className="gx-wp-rule" aria-hidden="true" />
+        </span>
+      </span>
+      <span className="gx-wp-x-wrap" aria-hidden="true">
+        <svg
+          className="gx-wp-x-svg"
+          viewBox="0 0 74 68"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {/* Upper-left intersecting wing in primary brand ink */}
+          <path d="M9 21H23L34 34L26 42L9 21Z" fill={ink} />
+          {/* Lower-right strong leg in Cobalt Blue */}
+          <path d="M35 34L54 58H41L28 41L35 34Z" fill={cobalt} />
+          {/* Mini rising growth bars + trend line sitting above the X cradle */}
+          <rect x="27" y="19" width="4.5" height="9" rx="1" fill={cobaltBright} opacity="0.72" />
+          <rect x="34" y="14" width="4.5" height="14" rx="1" fill={cobaltBright} opacity="0.9" />
+          <rect x="41" y="9" width="4.5" height="19" rx="1" fill={ink} />
+          <path d="M24 20L31.5 14.5L38 15.5L46 8" stroke={ink} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="31.5" cy="14.5" r="1.8" fill={cobaltBright} />
+          <circle cx="38" cy="15.5" r="1.8" fill={cobaltBright} />
+          <circle cx="46" cy="8" r="1.9" fill={ink} />
+          {/* Oversized sweeping Cobalt Blue rising arm */}
+          <path d="M2 58L15 58L58 14L45 14L2 58Z" fill={cobalt} />
+          {/* Precision cutout halo + Growthryx circular eye emblem crowning the X peak */}
+          <circle cx="58.5" cy="11.5" r="10.2" fill={bgCut} />
+          <circle cx="58.5" cy="11.5" r="7.6" stroke={cobaltBright} strokeWidth="2.8" fill="none" />
+          <circle cx="58.5" cy="11.5" r="3.1" fill={ink} />
+        </svg>
+      </span>
+      <span className="sr-only">X</span>
+    </span>
+  );
+}
+
 /* Exact Original Circular Logo — clean circle with dot, zero triangle */
 function TriangleEyeLogo({ light = false, size = 46 }: { light?: boolean; size?: number }) {
   return (
@@ -316,7 +364,7 @@ function TriangleEyeLogo({ light = false, size = 46 }: { light?: boolean; size?:
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </span>
-      <span style={{ letterSpacing: '0.07em', fontSize: 23 }}>GROWTHRYX</span>
+      <GrowthryxWordmark light={light} />
     </span>
   );
 }
@@ -1082,21 +1130,41 @@ export function GrowthryxSite() {
         {page === 'company' && (
           <section className="band-white">
             <div className="wrap">
-              <span className="sec-tag">▲ Company</span>
+              <span className="sec-tag">▲ Established 2006 · Founded by SQ</span>
               <h1 className="sec-h2" style={{ fontSize: 'clamp(2.3rem, 4.5vw, 3.8rem)' }}>
-                Built for long-term founders.
+                21 years of custom software & AI systems.
               </h1>
-              <div className="photo-row-4">
-                <div className="photo-tile"><img src="/images/growthryx-hq-founder.jpg" alt="Global HQ" /><span>Global HQ</span></div>
-                <div className="photo-tile"><img src="/images/growthryx-office-lobby.jpg" alt="Main Lobby" /><span>Main Lobby</span></div>
-                <div className="photo-tile"><img src="/images/growthryx-leadership-duo.jpg" alt="Advisory Team" /><span>Advisory Desk</span></div>
-                <div className="photo-tile"><img src="/images/growthryx-meeting-hall.jpg" alt="Summit" /><span>Annual Summit</span></div>
+              <p className="sec-sub" style={{ maxWidth: 680 }}>
+                Founded by <strong>SQ</strong>, Growthryx is a legally registered global software engineering and AI automation company headquartered at <strong>One World Trade Center, New York</strong>. We design and deploy custom software built specifically around each client&apos;s business model — trusted across 8 global centers with consistently high client ratings.
+              </p>
+              <div className="office-grid" style={{ marginTop: 28, marginBottom: 32, maxWidth: 780 }}>
+                <div className="office-box"><strong>Founder &amp; Owner</strong><span>SQ</span></div>
+                <div className="office-box"><strong>Operating History</strong><span>Est. 2006 · Nearly 21 Years</span></div>
+                <div className="office-box"><strong>US Headquarters</strong><span>One World Trade Center, New York</span></div>
               </div>
-              <div className="office-grid" style={{ marginTop: 36, maxWidth: 680 }}>
-                <div className="office-box"><strong>New Delhi HQ</strong><span>+91 9310256515</span></div>
-                <div className="office-box"><strong>London</strong><span>EMEA Advisory</span></div>
-                <div className="office-box"><strong>Singapore</strong><span>APAC Hub</span></div>
+              <div className="photo-row-4">
+                <div className="photo-tile"><img src="/images/growthryx-hq-founder.jpg" alt="Growthryx Global HQ" /><span>One World Trade Center HQ</span></div>
+                <div className="photo-tile"><img src="/images/growthryx-office-lobby.jpg" alt="Growthryx Main Lobby" /><span>Executive Lobby</span></div>
+                <div className="photo-tile"><img src="/images/growthryx-leadership-duo.jpg" alt="Growthryx Advisory Team" /><span>Custom Engineering Team</span></div>
+                <div className="photo-tile"><img src="/images/growthryx-meeting-hall.jpg" alt="Growthryx Global Summit" /><span>Global Leadership Summit</span></div>
+              </div>
+              <h2 className="sec-h2" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)', marginTop: 48, marginBottom: 16 }}>
+                Our Global Centers
+              </h2>
+              <div className="office-grid" style={{ marginTop: 12, maxWidth: 960, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+                {LOCATIONS.map((loc) => (
+                  <div key={loc.code} className="office-box" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <FlagSvg code={loc.code} />
+                    <div>
+                      <strong style={{ display: 'block' }}>{loc.country}</strong>
+                      <span>{loc.city}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="office-grid" style={{ marginTop: 24, maxWidth: 520 }}>
                 <div className="office-box"><strong>Email</strong><span>hello@growthryx.com</span></div>
+                <div className="office-box"><strong>Phone</strong><span>+91 9310256515</span></div>
               </div>
             </div>
           </section>
@@ -1143,11 +1211,11 @@ export function GrowthryxSite() {
             </div>
           </div>
 
-          <div className="gf-wordmark">GROWTHRYX</div>
+          <div className="gf-wordmark"><GrowthryxWordmark light giant /></div>
 
           <div className="gf-bot">
-            <span>© {new Date().getFullYear()} Growthryx · www.growthryx.com</span>
-            <span>New Delhi · London · Singapore</span>
+            <span>© {new Date().getFullYear()} Growthryx · Founded by SQ (Est. 2006) · One World Trade Center, New York</span>
+            <span>US · India · UK · UAE · Singapore · Australia · Canada · Germany</span>
           </div>
         </div>
       </footer>

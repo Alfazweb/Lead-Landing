@@ -1473,14 +1473,113 @@ img { display: block; max-width: 100%; }
 .gf-links button:hover, .gf-links a:hover { color: #7da8ff; }
 .gf-wordmark {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 13.5vw, 12.2rem);
+  font-size: clamp(2.8rem, 12.2vw, 10.8rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.88;
+  letter-spacing: -0.02em;
+  line-height: 1;
   color: #ffffff;
   text-transform: uppercase;
-  margin-top: 30px;
+  margin-top: 34px;
+  padding-top: 0.14em;
   user-select: none;
+  display: flex;
+  align-items: baseline;
+}
+
+/* Custom Brand Wordmark Pro: GROWTHRY / — AI SYSTEMS — + oversized Cobalt rising X with mini bars & circular eye */
+.gx-wordmark-pro {
+  display: inline-flex;
+  align-items: center;
+  color: #0b0f19;
+  font-size: 20px;
+  line-height: 1;
+  white-space: nowrap;
+  position: relative;
+  gap: 0.04em;
+}
+.gx-wordmark-pro.light {
+  color: #ffffff;
+}
+.gx-wordmark-pro.giant {
+  font-size: inherit;
+  align-items: center;
+}
+.gx-wp-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.16em;
+}
+.gx-wp-main {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.08em;
+  letter-spacing: 0.05em;
+  line-height: 0.92;
+  display: block;
+}
+.gx-wordmark-pro.giant .gx-wp-main {
+  letter-spacing: 0.01em;
+}
+.gx-wp-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  width: 100%;
+}
+.gx-wp-rule {
+  flex: 1;
+  height: 1.4px;
+  background: currentColor;
+  opacity: 0.45;
+  border-radius: 2px;
+}
+.gx-wordmark-pro.giant .gx-wp-rule {
+  height: 0.025em;
+}
+.gx-wp-sub-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.38em;
+  letter-spacing: 0.24em;
+  color: #0052ff;
+  line-height: 1;
+  white-space: nowrap;
+}
+.gx-wordmark-pro.light .gx-wp-sub-text {
+  color: #6ea2ff;
+}
+.gx-wp-x-wrap {
+  display: inline-flex;
+  align-items: center;
+  width: 2.35em;
+  height: 2.15em;
+  margin-left: -0.22em;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.gx-wordmark-pro.giant .gx-wp-x-wrap {
+  width: 1.68em;
+  height: 1.54em;
+  margin-left: -0.14em;
+}
+.gx-wp-x-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 .gf-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 24px; font-size: 12.5px; color: rgba(255,255,255,0.45); }
 
