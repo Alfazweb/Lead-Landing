@@ -757,7 +757,14 @@ export function GrowthryxSite() {
                           }}
                           aria-label={s.label}
                         >
-                          <img src={s.img} alt={s.alt} draggable={false} />
+                          <img
+                      src={s.img}
+                      alt={s.alt}
+                      draggable={false}
+                      loading="eager"
+                      decoding="sync"
+                      fetchPriority={idx === activeSlide ? 'high' : 'auto'}
+                    />
                           <span className={`bh-cap ${rel === 0 ? 'center' : ''}`}>
                             {s.label}
                           </span>
