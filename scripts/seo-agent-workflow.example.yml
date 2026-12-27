@@ -1,0 +1,28 @@
+name: Growthryx Daily Resumable SEO Agent
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-seo-agent:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run resumable Groq SEO Agent
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: node scripts/seo-agent.mjs
+      - name: Save checkpoint and daily report
+        run: |
+          git config user.name "Growthryx SEO Agent"
+          git config user.email "seo-agent@growthryx.com"
+          git add data/seo-agent-state.json data/seo-daily-report.md
+          git diff --cached --quiet || git commit -m "chore(seo): daily resumable agent checkpoint"
+          git push

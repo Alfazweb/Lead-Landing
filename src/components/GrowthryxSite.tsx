@@ -29,8 +29,17 @@ import { SITE_CONFIG } from '../data/siteConfig';
 import { BookingWidget } from './BookingWidget';
 import { ProductDetailView } from './ProductDetailView';
 import { GrowthryxRoadmapSection } from './GrowthryxRoadmapSection';
+import { BusinessPlansPage } from './BusinessPlansPage';
+import {
+  ServicesFullPage,
+  SoftwareHubFullPage,
+  WorkshopFullPage,
+  ResultsFullPage,
+  CompanyFullPage,
+} from './EnterprisePages';
+import { LegalPage, type LegalKey } from './LegalPages';
 
-type PageKey = 'home' | 'software' | 'product' | 'services' | 'workshop' | 'results' | 'company';
+type PageKey = 'home' | 'plans' | 'software' | 'product' | 'services' | 'workshop' | 'results' | 'company' | LegalKey;
 
 const PRODUCT_ICON_MAP = {
   target: Target,
@@ -451,10 +460,10 @@ export function GrowthryxSite() {
           <nav className="hdr-nav" aria-label="Main">
             <button
               type="button"
-              className={`hdr-link ${page === 'home' ? 'active' : ''}`}
-              onClick={() => go('home')}
+              className={`hdr-link ${page === 'plans' ? 'active' : ''}`}
+              onClick={() => go('plans')}
             >
-              Home
+              Business Plan
             </button>
 
             <button
@@ -667,8 +676,8 @@ export function GrowthryxSite() {
         )}
 
         <div className={`mob-drawer ${menuOpen ? 'open' : ''}`}>
-          <button type="button" className={`hdr-link ${page === 'home' ? 'active' : ''}`} onClick={() => go('home')} style={{ textAlign: 'left' }}>
-            Home
+          <button type="button" className={`hdr-link ${page === 'plans' ? 'active' : ''}`} onClick={() => go('plans')} style={{ textAlign: 'left' }}>
+            Business Plan
           </button>
           <span className="mob-group-lbl">Products</span>
           {SITE_CONFIG.products.map((p) => (
@@ -1002,35 +1011,7 @@ export function GrowthryxSite() {
         )}
 
         {page === 'software' && (
-          <section className="band-mist">
-            <div className="wrap">
-              <span className="sec-tag">▲ Software Suite</span>
-              <h1 className="sec-h2" style={{ fontSize: 'clamp(2.3rem, 4.5vw, 3.8rem)' }}>
-                Five connected AI engines.
-              </h1>
-              <div className="soft-grid">
-                {SITE_CONFIG.products.map((p) => (
-                  <article key={p.id} className={`soft-card ${p.isFlagship ? 'flagship' : ''}`}>
-                    <span className="soft-badge">{p.isFlagship ? '▲ FLAGSHIP' : p.badge}</span>
-                    <h3>{p.name}</h3>
-                    <p>{p.summary}</p>
-                    <div className="soft-tags">
-                      {p.highlights.map((h) => (
-                        <span key={h}>{h}</span>
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      className="soft-cta-link"
-                      onClick={() => scrollToBook(p.name)}
-                    >
-                      Request Demo <ArrowRight size={14} />
-                    </button>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
+          <SoftwareHubFullPage onSelectProduct={openProductPage} onBook={() => scrollToBook()} />
         )}
 
         {page === 'product' && (
@@ -1043,131 +1024,25 @@ export function GrowthryxSite() {
         )}
 
         {page === 'services' && (
-          <section className="band-mist">
-            <div className="wrap">
-              <span className="sec-tag">▲ Engineering &amp; Development Services</span>
-              <h1 className="sec-h2" style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.6rem)' }}>
-                Software, websites &amp; AI built end to end.
-              </h1>
-              <div className="svc-grid">
-                {SERVICES_LIST.map((svc) => {
-                  const Icon = svc.icon;
-                  return (
-                    <article key={svc.key} className="svc-card">
-                      <span className="svc-ico">
-                        <Icon size={22} />
-                      </span>
-                      <h3>{svc.title}</h3>
-                      <p>{svc.desc}</p>
-                      <button
-                        type="button"
-                        className="soft-cta-link"
-                        onClick={() => scrollToBook(svc.title)}
-                      >
-                        Request Scope <ArrowRight size={14} />
-                      </button>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
+          <ServicesFullPage onBook={() => scrollToBook()} onGoPlans={() => go('plans')} />
         )}
 
         {page === 'workshop' && (
-          <section className="band-white">
-            <div className="wrap">
-              <span className="sec-tag">▲ Executive Workshop</span>
-              <h1 className="sec-h2" style={{ fontSize: 'clamp(2.3rem, 4.5vw, 3.8rem)', marginBottom: 24 }}>
-                Two days to remove your biggest bottleneck.
-              </h1>
-              <div className="vid-grid">
-                {VIDEOS.map((v) => (
-                  <button key={v.id} type="button" className="vid-card" onClick={() => setActiveVid(v)}>
-                    <div className="vid-thumb">
-                      <img src={v.img} alt={v.title} />
-                      <div className="vid-play">
-                        <span><Play size={18} fill="#fff" color="#fff" style={{ marginLeft: 2 }} /></span>
-                      </div>
-                      <span className="vid-dur">{v.dur}</span>
-                    </div>
-                    <div className="vid-body">
-                      <strong>{v.title}</strong>
-                      <span>{v.sub}</span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </section>
+          <WorkshopFullPage onBook={() => scrollToBook()} onWatch={() => setActiveVid(VIDEOS[0])} />
         )}
 
         {page === 'results' && (
-          <section className="band-mist">
-            <div className="wrap">
-              <span className="sec-tag">▲ Results</span>
-              <h1 className="sec-h2" style={{ fontSize: 'clamp(2.3rem, 4.5vw, 3.8rem)' }}>
-                Real outcomes across 38 markets.
-              </h1>
-              <div className="rev-grid">
-                {REVIEWS.map((r) => (
-                  <blockquote key={r.name} className="rev-card">
-                    <div>
-                      <div className="rev-stars">★★★★★</div>
-                      <p>“{r.quote}”</p>
-                    </div>
-                    <footer className="rev-author">
-                      <strong>{r.name}</strong>
-                      <span>{r.role}</span>
-                    </footer>
-                  </blockquote>
-                ))}
-              </div>
-            </div>
-          </section>
+          <ResultsFullPage onBook={() => scrollToBook()} />
         )}
 
+        {page === 'plans' && <BusinessPlansPage onBook={scrollToBook} />}
+
         {page === 'company' && (
-          <section className="band-white">
-            <div className="wrap">
-              <span className="sec-tag">▲ Established 2006 · Founded by SQ</span>
-              <h1 className="sec-h2" style={{ fontSize: 'clamp(2.3rem, 4.5vw, 3.8rem)' }}>
-                21 years of custom software & AI systems.
-              </h1>
-              <p className="sec-sub" style={{ maxWidth: 680 }}>
-                Founded by <strong>SQ</strong>, Growthryx is a legally registered global software engineering and AI automation company headquartered at <strong>One World Trade Center, New York</strong>. We design and deploy custom software built specifically around each client&apos;s business model — trusted across 8 global centers with consistently high client ratings.
-              </p>
-              <div className="office-grid" style={{ marginTop: 28, marginBottom: 32, maxWidth: 780 }}>
-                <div className="office-box"><strong>Founder &amp; Owner</strong><span>SQ</span></div>
-                <div className="office-box"><strong>Operating History</strong><span>Est. 2006 · Nearly 21 Years</span></div>
-                <div className="office-box"><strong>US Headquarters</strong><span>One World Trade Center, New York</span></div>
-              </div>
-              <div className="photo-row-4">
-                <div className="photo-tile"><img src="/images/growthryx-hq-founder.jpg" alt="Growthryx Global HQ" /><span>One World Trade Center HQ</span></div>
-                <div className="photo-tile"><img src="/images/growthryx-office-lobby.jpg" alt="Growthryx Main Lobby" /><span>Executive Lobby</span></div>
-                <div className="photo-tile"><img src="/images/growthryx-leadership-duo.jpg" alt="Growthryx Advisory Team" /><span>Custom Engineering Team</span></div>
-                <div className="photo-tile"><img src="/images/growthryx-meeting-hall.jpg" alt="Growthryx Global Summit" /><span>Global Leadership Summit</span></div>
-              </div>
-              <h2 className="sec-h2" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)', marginTop: 48, marginBottom: 16 }}>
-                Our Global Centers
-              </h2>
-              <div className="office-grid" style={{ marginTop: 12, maxWidth: 960, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-                {LOCATIONS.map((loc) => (
-                  <div key={loc.code} className="office-box" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <FlagSvg code={loc.code} />
-                    <div>
-                      <strong style={{ display: 'block' }}>{loc.country}</strong>
-                      <span>{loc.city}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="office-grid" style={{ marginTop: 24, maxWidth: 520 }}>
-                <div className="office-box"><strong>Email</strong><span>hello@growthryx.com</span></div>
-                <div className="office-box"><strong>Phone</strong><span>+91 9310256515</span></div>
-              </div>
-            </div>
-          </section>
+          <CompanyFullPage onBook={() => scrollToBook()} onContact={() => go('contact')} />
+        )}
+
+        {(page === 'privacy' || page === 'terms' || page === 'refund' || page === 'cookies' || page === 'security' || page === 'contact') && (
+          <LegalPage type={page} onBook={() => scrollToBook()} />
         )}
       </main>
 
@@ -1194,27 +1069,65 @@ export function GrowthryxSite() {
         </div>
       )}
 
-      {/* GIANT SINGLE-COLOR FOOTER */}
+      {/* PRODUCTION ENTERPRISE MULTI-COLUMN FOOTER */}
       <footer className="giant-foot">
         <div className="wrap">
-          <div className="gf-top">
-            <TriangleEyeLogo light size={40} />
-            <div className="gf-links">
-              <button type="button" onClick={() => go('home')}>Home</button>
-              <button type="button" onClick={() => go('software')}>Products</button>
-              <button type="button" onClick={() => go('services')}>Services</button>
+          <div className="gf-cols">
+            <div className="gf-brand-col">
+              <TriangleEyeLogo light size={40} />
+              <p className="gf-about">
+                Custom software, websites, WordPress, CRM, AI automation &amp; WhatsApp agents. Founded by MR William (Est. 2006) · Nearly 21 years of global delivery.
+              </p>
+              <div className="gf-hq">
+                <strong>US Main HQ:</strong> One World Trade Center, New York, NY 10007, USA
+              </div>
+              <div className="gf-contact-links">
+                <a href="mailto:hello@growthryx.com">hello@growthryx.com</a>
+                <a href="mailto:sales@growthryx.com">sales@growthryx.com</a>
+                <a href="tel:+919310256515">+91 9310256515</a>
+              </div>
+            </div>
+
+            <div className="gf-col">
+              <h4>Products</h4>
+              {SITE_CONFIG.products.map((p) => (
+                <button key={p.slug} type="button" onClick={() => openProductPage(p.slug)}>{p.name}</button>
+              ))}
+            </div>
+
+            <div className="gf-col">
+              <h4>Services</h4>
+              <button type="button" onClick={() => go('services')}>Website Designing</button>
+              <button type="button" onClick={() => go('services')}>WordPress Development</button>
+              <button type="button" onClick={() => go('services')}>Custom Software</button>
+              <button type="button" onClick={() => go('services')}>AI Automation &amp; CRM</button>
+              <button type="button" onClick={() => go('services')}>AI &amp; WhatsApp Agents</button>
+              <button type="button" onClick={() => go('services')}>Brand Planning</button>
+            </div>
+
+            <div className="gf-col">
+              <h4>Company</h4>
+              <button type="button" onClick={() => go('company')}>About Us</button>
+              <button type="button" onClick={() => go('plans')}>Business Plans</button>
               <button type="button" onClick={() => go('workshop')}>Workshop</button>
               <button type="button" onClick={() => go('results')}>Results</button>
-              <button type="button" onClick={() => go('company')}>Company</button>
-              <a href="mailto:hello@growthryx.com">hello@growthryx.com</a>
-              <a href="tel:+919310256515">+91 9310256515</a>
+              <button type="button" onClick={() => go('contact')}>Contact &amp; Offices</button>
+            </div>
+
+            <div className="gf-col">
+              <h4>Legal &amp; Trust</h4>
+              <button type="button" onClick={() => go('privacy')}>Privacy Policy</button>
+              <button type="button" onClick={() => go('terms')}>Terms &amp; Conditions</button>
+              <button type="button" onClick={() => go('refund')}>Refund Policy</button>
+              <button type="button" onClick={() => go('cookies')}>Cookie Policy</button>
+              <button type="button" onClick={() => go('security')}>Security &amp; Compliance</button>
             </div>
           </div>
 
           <div className="gf-wordmark"><GrowthryxWordmark light giant /></div>
 
           <div className="gf-bot">
-            <span>© {new Date().getFullYear()} Growthryx · Founded by SQ (Est. 2006) · One World Trade Center, New York</span>
+            <span>© {new Date().getFullYear()} Growthryx · Founded by MR William (Est. 2006) · One World Trade Center, New York</span>
             <span>US · India · UK · UAE · Singapore · Australia · Canada · Germany</span>
           </div>
         </div>
