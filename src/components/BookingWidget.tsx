@@ -93,6 +93,16 @@ export function BookingWidget({
       return;
     }
     setShowCalTooltip(false);
+    // Immediately capture lead on Step 1 so zero leads are lost if the visitor exits before picking a slot.
+    void submitLeadToSheet({
+      companyName: `${firstName.trim()} ${lastName.trim()}`.trim(),
+      contactName: `${firstName.trim()} ${lastName.trim()}`.trim(),
+      phone: `${countryCode} ${phone.trim()}`,
+      email: email.trim() || 'not-provided@growthryx.com',
+      turnover: 'Step 1: Form Submitted (Picking Slot)',
+      productInterest,
+      sourcePage: `${sourcePage} [Step 1]`,
+    });
     setStep(2);
   };
 

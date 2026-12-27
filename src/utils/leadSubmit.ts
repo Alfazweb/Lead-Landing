@@ -152,12 +152,22 @@ export async function submitLeadToSheet(
     await fetch(webhookUrl, {
       method: 'POST',
       mode: 'no-cors',
+      keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body,
     });
 
     return { ok: true, deliveredToSheet: true };
   } catch {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
+        const blob = new Blob([body], { type: 'text/plain;charset=utf-8' });
+        const queued = navigator.sendBeacon(webhookUrl, blob);
+        if (queued) return { ok: true, deliveredToSheet: true };
+      }
+    } catch {
+      // Fallback exhausted
+    }
     return {
       ok: false,
       deliveredToSheet: false,
