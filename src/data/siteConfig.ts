@@ -72,11 +72,11 @@ export const SITE_CONFIG = {
   },
 
   hero: {
-    headlineTop: 'Custom 24/7 AI Operating Systems',
-    headlineHighlight: 'Built Around Your Business Model.',
+    headlineTop: 'Do You Want to',
+    headlineHighlight: 'Scale Your Business?',
     subtitle:
-      'Whether you run a growing small business or a multi-department enterprise, Growthryx engineers a custom AI workforce—combining VoxDesk AI, LeadClose AI, CoreSync OS, OpsTrack AI, and DealFlow CRM—so trained AI agents execute sales, support, and operations 24/7. Start with our 1-Day Business Kundli Diagnostic.',
-    primaryCta: 'Book Your 1-Day Business Kundli Call',
+      'Whether you run a growing small business or a multi-department enterprise, Growthryx engineers a custom 24/7 AI operating system—combining VoxDesk AI, LeadClose AI, CoreSync OS, OpsTrack AI, and DealFlow CRM.',
+    primaryCta: 'Book Strategy Call',
     secondaryCta: 'Explore the 5-Engine AI OS',
   },
 

@@ -779,42 +779,13 @@ export function GrowthryxSite({ initialPath }: { initialPath?: string }) {
       <main>
         {page === 'home' && (
           <>
-            {/* CLEAN SOLID COBALT HERO — razor-sharp typography, dual SMB + Enterprise 24/7 AI positioning */}
+            {/* CLEAN SOLID COBALT HERO — original sharp above-the-fold layout */}
             <section className="bright-hero">
               <div className="wrap bright-hero-inner">
                 <h1 className="bh-h1">
                   {SITE_CONFIG.hero.headlineTop}{' '}
                   <span className="bh-accent">{SITE_CONFIG.hero.headlineHighlight}</span>
                 </h1>
-                <p className="bh-lead-copy">{SITE_CONFIG.hero.subtitle}</p>
-
-                <div className="bh-seg-wrap">
-                  <div className="bh-seg-pills" role="tablist" aria-label="Company scale">
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={segment === 'smb'}
-                      className={`bh-seg-btn ${segment === 'smb' ? 'active' : ''}`}
-                      onClick={() => setSegment('smb')}
-                    >
-                      Small &amp; Growing Business
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={segment === 'enterprise'}
-                      className={`bh-seg-btn ${segment === 'enterprise' ? 'active' : ''}`}
-                      onClick={() => setSegment('enterprise')}
-                    >
-                      Mid-Market &amp; Enterprise
-                    </button>
-                  </div>
-                  <div className="bh-seg-card">
-                    {segment === 'smb'
-                      ? '24/7 AI Receptionist, WhatsApp Closer & Failed-Payment Recovery: VoxDesk AI + LeadClose AI + CoreSync OS answer leads in under 10 seconds and recover dropped checkouts without adding headcount.'
-                      : '5-Department Custom AI Operating System: Unify Marketing, Sales, Production, Operations & HR with bi-directional SAP, Tally, Zoho & Salesforce sync via CoreSync OS, OpsTrack AI & DealFlow CRM.'}
-                  </div>
-                </div>
 
                 {/* 6-Image Center-Zoom Continuous Carousel on White Stripe (Desktop + Mobile!) */}
                 <div
@@ -929,6 +900,62 @@ export function GrowthryxSite({ initialPath }: { initialPath?: string }) {
 
             {/* UNIVERSAL AUTOMATION ROADMAP + CLIENT BLUEPRINTS */}
             <GrowthryxRoadmapSection onBookRoadmap={(interest) => scrollToBook(interest)} />
+
+            {/* BUILT FOR BOTH SMALL BUSINESSES & LARGE ENTERPRISES (SEO/GEO Position Band below Hero) */}
+            <section className="band-white" style={{ paddingBottom: 0 }}>
+              <div className="wrap" style={{ textAlign: 'center' }}>
+                <span className="sec-tag">▲ Tailored To Your Scale · 24/7 Custom AI OS</span>
+                <h2 className="sec-h2" style={{ marginBottom: 10 }}>
+                  Built for Small Businesses &amp; Multi-Department Enterprises
+                </h2>
+                <p style={{ maxWidth: 740, margin: '0 auto 18px', color: '#475569', fontSize: 15, lineHeight: 1.6 }}>
+                  {SITE_CONFIG.hero.subtitle}
+                </p>
+                <div style={{ display: 'inline-flex', gap: 8, padding: 5, borderRadius: 999, background: '#f1f5f9', border: '1px solid #e2e8f0', marginBottom: 14 }}>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={segment === 'smb'}
+                    onClick={() => setSegment('smb')}
+                    style={{
+                      border: 'none',
+                      borderRadius: 999,
+                      padding: '8px 16px',
+                      fontSize: 13,
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      background: segment === 'smb' ? '#0052ff' : 'transparent',
+                      color: segment === 'smb' ? '#ffffff' : '#334155',
+                    }}
+                  >
+                    Small &amp; Growing Business
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={segment === 'enterprise'}
+                    onClick={() => setSegment('enterprise')}
+                    style={{
+                      border: 'none',
+                      borderRadius: 999,
+                      padding: '8px 16px',
+                      fontSize: 13,
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      background: segment === 'enterprise' ? '#0052ff' : 'transparent',
+                      color: segment === 'enterprise' ? '#ffffff' : '#334155',
+                    }}
+                  >
+                    Mid-Market &amp; Enterprise
+                  </button>
+                </div>
+                <div style={{ maxWidth: 780, margin: '0 auto', padding: '14px 20px', borderRadius: 14, background: '#f8fafc', border: '1px solid #e2e8f0', color: '#0f172a', fontSize: 14, lineHeight: 1.6 }}>
+                  {segment === 'smb'
+                    ? '24/7 AI Receptionist, WhatsApp Closer & Failed-Payment Recovery: VoxDesk AI + LeadClose AI + CoreSync OS answer leads in under 10 seconds and recover dropped checkouts without adding headcount.'
+                    : '5-Department Custom AI Operating System: Unify Marketing, Sales, Production, Operations & HR with bi-directional SAP, Tally, Zoho & Salesforce sync via CoreSync OS, OpsTrack AI & DealFlow CRM.'}
+                </div>
+              </div>
+            </section>
 
             {/* 3-STEP HOW IT WORKS */}
             <section className="band-white">
