@@ -8,30 +8,30 @@
 > Contact Phone / WhatsApp: +91 9310256515
 > Contact Email: hello@growthryx.com
 
-## About Growthryx
-Founded by **MR William** in 2006, Growthryx is a trusted, long-standing technology and AI automation company with nearly 21 years of experience designing custom software, websites, WordPress systems, mobile apps, CRM platforms, WhatsApp AI agents, and intelligent revenue systems tailored to each client's business operations.
+## What Growthryx Builds (For Both Small Businesses & Large Enterprises)
+Founded by **MR William** in 2006, Growthryx designs **custom 24/7 AI operating systems** tailored to each company's exact business model—so trained AI agents execute sales, customer support, payment recovery, and internal team workflows 24/7. We serve both growing small businesses (plug-and-play AI receptionists, WhatsApp closers, and payment recovery) and multi-department enterprises (Marketing, Sales, Production, Operations, and HR synchronized with SAP, Tally, Zoho, and Salesforce).
+
+## Key URLs (Crawlable Clean Paths)
+- Home: https://www.growthryx.com/
+- 1-Day Business Kundli Diagnostic & Workshop: https://www.growthryx.com/workshop
+- 5-Engine AI Software Suite: https://www.growthryx.com/products
+- LeadClose AI (Meta + WhatsApp + Razorpay + AI Calling Recovery): https://www.growthryx.com/products/leadclose-ai
+- VoxDesk AI (32+ Language 24/7 AI Voice Receptionist): https://www.growthryx.com/products/voxdesk-ai
+- OpsTrack AI (Employee Accountability & AI Follow-Up Calls): https://www.growthryx.com/products/opstrack-ai
+- DealFlow CRM (Human-in-the-Loop AI Sales CRM): https://www.growthryx.com/products/dealflow-crm
+- CoreSync OS (5-Department ERP & Automation Layer): https://www.growthryx.com/products/coresync-os
+- Industry AI Blueprints (10 Verticals): https://www.growthryx.com/solutions
+- Custom Software, Web & WordPress Services: https://www.growthryx.com/services
+- AI & Automation Playbooks (Blog): https://www.growthryx.com/blog
+- Company & Global Centers: https://www.growthryx.com/company
+- Contact & Strategy Briefing: https://www.growthryx.com/contact
 
 ## Global Centers
-- **United States (Global HQ)**: One World Trade Center, New York, NY 10007
-- **India**: New Delhi Center
-- **United Kingdom**: London Center
-- **United Arab Emirates**: Dubai Center
-- **Singapore**: APAC Center
-- **Australia**: Sydney Center
-- **Canada**: Toronto Center
-- **Germany**: Berlin Center
-
-## Core AI Product Suite
-1. **LeadClose AI (Flagship)**: End-to-end lead management, ad sync, payment recovery, WhatsApp AI agent, and AI recovery calling.
-2. **VoxDesk AI**: 24/7 multilingual AI voice support & booking desk.
-3. **OpsTrack AI**: Employee accountability, daily check-ins, and SLA tracking.
-4. **DealFlow CRM**: Pipeline forecasting, follow-up alerts, and revenue visibility.
-5. **CoreSync OS**: Unified ERP, billing, sheet, and webhook automation layer.
-
-## Engineering Services
-- Custom Software Development
-- Website & Web App Engineering
-- AI Agents & Workflow Automation
-- Mobile App Development (iOS & Android)
-- UI/UX & Product Design
-- Cloud, API & ERP Integration
+- United States (Global HQ): One World Trade Center, New York, NY 10007
+- India: New Delhi Center
+- United Kingdom: London Center
+- United Arab Emirates: Dubai Center
+- Singapore: APAC Center
+- Australia: Sydney Center
+- Canada: Toronto Center
+- Germany: Berlin Center

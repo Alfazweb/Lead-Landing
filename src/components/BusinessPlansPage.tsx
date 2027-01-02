@@ -465,7 +465,7 @@ function BlueprintMapDiagram({ bp }: { bp: CompanyBlueprint }) {
         </svg>
         {inputs.map((inp, i) => <BlueprintNode key={inp.label} {...inp} style={{ left: 20, top: inY[i] - 28, width: 214, height: 56 }} />)}
         <div className="bpm-brain" style={{ left: 416, top: 124, width: 200, height: 216, background: `linear-gradient(155deg, ${accent}, #0b1739)`, boxShadow: `0 26px 58px -18px ${accent}99` }}>
-          <div className="bpm-brain-logo"><img src="/global-ai-ayurrishi-logo.jpg" alt="Growthryx" /></div>
+          <div className="bpm-brain-logo"><img src="/images/growthryx-emblem.jpg" alt="Growthryx" /></div>
           <strong className="bpm-brain-name">{bp.brainName}</strong>
           <span className="bpm-brain-sub">{bp.brainSub}</span>
           <div className="bpm-live-pill"><span className="bp-live-dot" /> {bp.speed}</div>
@@ -520,7 +520,7 @@ function BlueprintMapDiagram({ bp }: { bp: CompanyBlueprint }) {
           </div>
         ))}
         <div className="bpm-brain" style={{ left: 544, top: 146, width: 200, height: 212, background: `linear-gradient(155deg, ${accent}, #063b38)`, boxShadow: `0 26px 58px -18px ${accent}99` }}>
-          <div className="bpm-brain-logo"><img src="/global-ai-ayurrishi-logo.jpg" alt="Growthryx" /></div>
+          <div className="bpm-brain-logo"><img src="/images/growthryx-emblem.jpg" alt="Growthryx" /></div>
           <strong className="bpm-brain-name">{bp.brainName}</strong>
           <span className="bpm-brain-sub">{bp.brainSub}</span>
           <div className="bpm-live-pill"><span className="bp-live-dot" /> {bp.speed}</div>
@@ -564,7 +564,7 @@ function BlueprintMapDiagram({ bp }: { bp: CompanyBlueprint }) {
         </svg>
         {inputs.map((inp, i) => <BlueprintNode key={inp.label} {...inp} style={{ left: colX[i] - 114, top: 30, width: 228, height: 62 }} />)}
         <div className="bpm-brain bpm-brain-wide" style={{ left: 328, top: 156, width: 504, height: 102, background: `linear-gradient(125deg, ${accent}, #0f172a)`, boxShadow: `0 22px 48px -18px ${accent}99` }}>
-          <div className="bpm-brain-logo" style={{ marginBottom: 0, width: 52, height: 52, flexShrink: 0 }}><img src="/global-ai-ayurrishi-logo.jpg" alt="Growthryx" /></div>
+          <div className="bpm-brain-logo" style={{ marginBottom: 0, width: 52, height: 52, flexShrink: 0 }}><img src="/images/growthryx-emblem.jpg" alt="Growthryx" /></div>
           <div style={{ textAlign: 'left' }}>
             <strong className="bpm-brain-name" style={{ display: 'block', fontSize: 18 }}>{bp.brainName}</strong>
             <span className="bpm-brain-sub">{bp.brainSub} · {bp.routedCount.toLocaleString()} routed today</span>
@@ -618,7 +618,7 @@ function BlueprintMapDiagram({ bp }: { bp: CompanyBlueprint }) {
         </svg>
         {inputs.map((inp, i) => <BlueprintNode key={inp.label} {...inp} style={{ left: 26, top: inY[i] - 28, width: 218, height: 56 }} />)}
         <div className="bpm-brain" style={{ left: 372, top: 68, width: 202, height: 192, background: `linear-gradient(155deg, ${accent}, #0f172a)`, boxShadow: `0 26px 56px -18px ${accent}99` }}>
-          <div className="bpm-brain-logo"><img src="/global-ai-ayurrishi-logo.jpg" alt="Growthryx" /></div>
+          <div className="bpm-brain-logo"><img src="/images/growthryx-emblem.jpg" alt="Growthryx" /></div>
           <strong className="bpm-brain-name">{bp.brainName}</strong>
           <span className="bpm-brain-sub">{bp.brainSub}</span>
           <div className="bpm-live-pill"><span className="bp-live-dot" /> {bp.speed}</div>
@@ -695,7 +695,7 @@ function BlueprintMapDiagram({ bp }: { bp: CompanyBlueprint }) {
         <span style={{ color: '#059669' }}>↻</span> {lanes[3].midLabel} · {lanes[3].midSub}
       </div>
       <div className="bpm-brain bpm-brain-circle" style={{ left: 466, top: 134, width: 228, height: 228, background: `radial-gradient(circle at 32% 28%, ${accent}, #081229)`, boxShadow: `0 28px 64px -16px ${accent}bb` }}>
-        <div className="bpm-brain-logo"><img src="/global-ai-ayurrishi-logo.jpg" alt="Growthryx" /></div>
+        <div className="bpm-brain-logo"><img src="/images/growthryx-emblem.jpg" alt="Growthryx" /></div>
         <strong className="bpm-brain-name">{bp.brainName}</strong>
         <span className="bpm-brain-sub">{bp.brainSub}</span>
         <div className="bpm-live-pill"><span className="bp-live-dot" /> {bp.speed}</div>
@@ -706,13 +706,22 @@ function BlueprintMapDiagram({ bp }: { bp: CompanyBlueprint }) {
   );
 }
 
-export function BusinessPlansPage({ onBook }: { onBook: () => void }) {
+export function BusinessPlansPage({
+  onBook,
+  initialBlueprintId,
+}: {
+  onBook: () => void;
+  initialBlueprintId?: string;
+}) {
   const [category, setCategory] = useState<PlanCategory>('all');
 
-  const filtered = useMemo(
-    () => (category === 'all' ? BLUEPRINTS : BLUEPRINTS.filter((b) => b.category === category)),
-    [category],
-  );
+  const filtered = useMemo(() => {
+    if (initialBlueprintId) {
+      const match = BLUEPRINTS.filter((b) => b.id === initialBlueprintId);
+      if (match.length > 0) return match;
+    }
+    return category === 'all' ? BLUEPRINTS : BLUEPRINTS.filter((b) => b.category === category);
+  }, [category, initialBlueprintId]);
 
   return (
     <div className="bp-page">

@@ -412,7 +412,7 @@ export function GrowthryxRoadmapSection({
               <div className="rm2-ring r2" />
               <div className="rm2-brain-card">
                 <div className="rm2-brain-logo">
-                  <img src="/global-ai-ayurrishi-logo.jpg" alt="Growthryx Brain" />
+                  <img src="/images/growthryx-emblem.jpg" alt="Growthryx Brain" />
                 </div>
                 <strong>GROWTHRYX</strong>
                 <span>AI Routing Brain</span>

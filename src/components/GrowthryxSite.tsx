@@ -26,10 +26,12 @@ import {
   Zap,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
+import { matchRoute, normalizePathname } from '../data/seoRoutes';
 import { BookingWidget } from './BookingWidget';
 import { ProductDetailView } from './ProductDetailView';
 import { GrowthryxRoadmapSection } from './GrowthryxRoadmapSection';
 import { BusinessPlansPage } from './BusinessPlansPage';
+import { BlogPage } from './BlogPage';
 import {
   ServicesFullPage,
   SoftwareHubFullPage,
@@ -39,7 +41,7 @@ import {
 } from './EnterprisePages';
 import { LegalPage, type LegalKey } from './LegalPages';
 
-type PageKey = 'home' | 'plans' | 'software' | 'product' | 'services' | 'workshop' | 'results' | 'company' | LegalKey;
+type PageKey = 'home' | 'plans' | 'software' | 'product' | 'services' | 'workshop' | 'results' | 'company' | 'blog' | 'blogPost' | LegalKey;
 
 const PRODUCT_ICON_MAP = {
   target: Target,
@@ -368,7 +370,7 @@ function TriangleEyeLogo({ light = false, size = 46 }: { light?: boolean; size?:
         aria-hidden="true"
       >
         <img
-          src="/global-ai-ayurrishi-logo.jpg"
+          src="/images/growthryx-emblem.jpg"
           alt="Growthryx"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
@@ -378,9 +380,36 @@ function TriangleEyeLogo({ light = false, size = 46 }: { light?: boolean; size?:
   );
 }
 
-export function GrowthryxSite() {
-  const [page, setPage] = useState<PageKey>('home');
-  const [activeProductSlug, setActiveProductSlug] = useState<string>(SITE_CONFIG.products[0].slug);
+const PAGE_PATHS: Record<Exclude<PageKey, 'product' | 'blogPost'>, string> = {
+  home: '/',
+  plans: '/solutions',
+  software: '/products',
+  services: '/services',
+  workshop: '/workshop',
+  results: '/results',
+  company: '/company',
+  blog: '/blog',
+  privacy: '/privacy-policy',
+  terms: '/terms-and-conditions',
+  refund: '/refund-policy',
+  cookies: '/cookie-policy',
+  security: '/security',
+  contact: '/contact',
+};
+
+export function GrowthryxSite({ initialPath }: { initialPath?: string }) {
+  const initialRoute = matchRoute(
+    initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/'),
+  );
+  const [page, setPage] = useState<PageKey>(initialRoute.pageKey);
+  const [activeProductSlug, setActiveProductSlug] = useState<string>(
+    initialRoute.productSlug || SITE_CONFIG.products[0].slug,
+  );
+  const [activeBlueprintId, setActiveBlueprintId] = useState<string | undefined>(
+    initialRoute.blueprintId,
+  );
+  const [activeBlogSlug, setActiveBlogSlug] = useState<string | undefined>(initialRoute.blogSlug);
+  const [segment, setSegment] = useState<'smb' | 'enterprise'>('smb');
   const [openMenu, setOpenMenu] = useState<'products' | 'services' | 'locations' | null>(null);
   const [selectedLoc, setSelectedLoc] = useState(LOCATIONS[0]);
   const [activeVid, setActiveVid] = useState<(typeof VIDEOS)[0] | null>(null);
@@ -391,12 +420,46 @@ export function GrowthryxSite() {
   const touchStartX = useRef<number | null>(null);
   const autoPausedUntil = useRef<number>(0);
 
-  const openProductPage = (slug: string) => {
-    setActiveProductSlug(slug);
-    setPage('product');
+  const syncDocumentHead = (path: string) => {
+    if (typeof document === 'undefined') return;
+    const meta = matchRoute(path);
+    document.title = meta.title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', meta.description);
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) {
+      canon.setAttribute('href', `https://www.growthryx.com${meta.path === '/' ? '/' : meta.path}`);
+    }
+  };
+
+  const applyPath = (path: string, push = false) => {
+    const clean = normalizePathname(path);
+    const route = matchRoute(clean);
+    setPage(route.pageKey);
+    if (route.productSlug) setActiveProductSlug(route.productSlug);
+    setActiveBlueprintId(route.blueprintId);
+    setActiveBlogSlug(route.blogSlug);
     setOpenMenu(null);
     setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      if (push && normalizePathname(window.location.pathname) !== route.path) {
+        window.history.pushState({}, '', route.path);
+      }
+      syncDocumentHead(route.path);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    syncDocumentHead(window.location.pathname);
+    const onPop = () => applyPath(window.location.pathname, false);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const openProductPage = (slug: string) => {
+    applyPath(`/products/${slug}`, true);
   };
 
   const activeProduct =
@@ -429,18 +492,21 @@ export function GrowthryxSite() {
   };
 
   const go = (next: PageKey) => {
-    setPage(next);
-    setOpenMenu(null);
-    setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (next === 'product') {
+      applyPath(`/products/${activeProductSlug}`, true);
+      return;
+    }
+    if (next === 'blogPost') {
+      applyPath(activeBlogSlug ? `/blog/${activeBlogSlug}` : '/blog', true);
+      return;
+    }
+    applyPath(PAGE_PATHS[next] || '/', true);
   };
 
   const scrollToBook = (productName?: string) => {
     if (productName) setSelectedProduct(productName);
-    setPage('home');
-    setOpenMenu(null);
-    setMenuOpen(false);
-    setTimeout(() => document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' }), 60);
+    applyPath('/', true);
+    setTimeout(() => document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' }), 80);
   };
 
   return (
@@ -448,72 +514,72 @@ export function GrowthryxSite() {
       {/* PRODUCTION HEADER WITH FULL-WIDTH ATTACHED MEGA-MENUS */}
       <header className="site-hdr" onMouseLeave={() => setOpenMenu(null)}>
         <div className="wrap hdr-inner">
-          <button
-            type="button"
+          <a
+            href="/"
             className="hdr-brand-btn"
-            onClick={() => go('home')}
+            onClick={(e) => { e.preventDefault(); go('home'); }}
             aria-label="Growthryx Home"
           >
             <TriangleEyeLogo />
-          </button>
+          </a>
 
           <nav className="hdr-nav" aria-label="Main">
-            <button
-              type="button"
+            <a
+              href="/solutions"
               className={`hdr-link ${page === 'plans' ? 'active' : ''}`}
-              onClick={() => go('plans')}
+              onClick={(e) => { e.preventDefault(); go('plans'); }}
             >
               Business Plan
-            </button>
+            </a>
 
-            <button
-              type="button"
+            <a
+              href="/products"
               className={`hdr-link hdr-link-dd ${
                 page === 'software' || page === 'product' || openMenu === 'products' ? 'active' : ''
               }`}
               onMouseEnter={() => setOpenMenu('products')}
-              onClick={() => go('software')}
+              onClick={(e) => { e.preventDefault(); go('software'); }}
               aria-expanded={openMenu === 'products'}
             >
               Products <ChevronDown size={15} />
-            </button>
+            </a>
 
-            <button
-              type="button"
+            <a
+              href="/services"
               className={`hdr-link hdr-link-dd ${
                 page === 'services' || openMenu === 'services' ? 'active' : ''
               }`}
               onMouseEnter={() => setOpenMenu('services')}
-              onClick={() => go('services')}
+              onClick={(e) => { e.preventDefault(); go('services'); }}
               aria-expanded={openMenu === 'services'}
             >
               Services <ChevronDown size={15} />
-            </button>
+            </a>
 
-            <button
-              type="button"
+            <a
+              href="/workshop"
               className={`hdr-link ${page === 'workshop' ? 'active' : ''}`}
-              onClick={() => go('workshop')}
+              onClick={(e) => { e.preventDefault(); go('workshop'); }}
               onMouseEnter={() => setOpenMenu(null)}
             >
               Workshop
-            </button>
-            <button
-              type="button"
-              className={`hdr-link ${page === 'results' ? 'active' : ''}`}
-              onClick={() => go('results')}
+            </a>
+            <a
+              href="/blog"
+              className={`hdr-link ${page === 'blog' || page === 'blogPost' ? 'active' : ''}`}
+              onClick={(e) => { e.preventDefault(); go('blog'); }}
               onMouseEnter={() => setOpenMenu(null)}
             >
-              Results
-            </button>
-            <button
-              type="button"
+              Playbooks
+            </a>
+            <a
+              href="/company"
               className={`hdr-link ${page === 'company' ? 'active' : ''}`}
-              onClick={() => go('company')}
+              onClick={(e) => { e.preventDefault(); go('company'); }}
               onMouseEnter={() => setOpenMenu(null)}
             >
               Company
-            </button>
+            </a>
           </nav>
 
           <div className="hdr-actions-right">
@@ -713,12 +779,42 @@ export function GrowthryxSite() {
       <main>
         {page === 'home' && (
           <>
-            {/* CLEAN SOLID COBALT HERO — razor-sharp typography, zero gimmicks */}
+            {/* CLEAN SOLID COBALT HERO — razor-sharp typography, dual SMB + Enterprise 24/7 AI positioning */}
             <section className="bright-hero">
               <div className="wrap bright-hero-inner">
                 <h1 className="bh-h1">
-                  Do You Want to <span className="bh-accent">Scale Your Business?</span>
+                  {SITE_CONFIG.hero.headlineTop}{' '}
+                  <span className="bh-accent">{SITE_CONFIG.hero.headlineHighlight}</span>
                 </h1>
+                <p className="bh-lead-copy">{SITE_CONFIG.hero.subtitle}</p>
+
+                <div className="bh-seg-wrap">
+                  <div className="bh-seg-pills" role="tablist" aria-label="Company scale">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={segment === 'smb'}
+                      className={`bh-seg-btn ${segment === 'smb' ? 'active' : ''}`}
+                      onClick={() => setSegment('smb')}
+                    >
+                      Small &amp; Growing Business
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={segment === 'enterprise'}
+                      className={`bh-seg-btn ${segment === 'enterprise' ? 'active' : ''}`}
+                      onClick={() => setSegment('enterprise')}
+                    >
+                      Mid-Market &amp; Enterprise
+                    </button>
+                  </div>
+                  <div className="bh-seg-card">
+                    {segment === 'smb'
+                      ? '24/7 AI Receptionist, WhatsApp Closer & Failed-Payment Recovery: VoxDesk AI + LeadClose AI + CoreSync OS answer leads in under 10 seconds and recover dropped checkouts without adding headcount.'
+                      : '5-Department Custom AI Operating System: Unify Marketing, Sales, Production, Operations & HR with bi-directional SAP, Tally, Zoho & Salesforce sync via CoreSync OS, OpsTrack AI & DealFlow CRM.'}
+                  </div>
+                </div>
 
                 {/* 6-Image Center-Zoom Continuous Carousel on White Stripe (Desktop + Mobile!) */}
                 <div
@@ -895,14 +991,14 @@ export function GrowthryxSite() {
                         ))}
                       </div>
                       <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginTop: 12 }}>
-                        <button
-                          type="button"
+                        <a
+                          href={`/products/${p.slug}`}
                           className="soft-cta-link"
                           style={{ marginTop: 0 }}
-                          onClick={() => openProductPage(p.slug)}
+                          onClick={(e) => { e.preventDefault(); openProductPage(p.slug); }}
                         >
                           View Full Page <ArrowRight size={14} />
-                        </button>
+                        </a>
                         <button
                           type="button"
                           className="soft-cta-link"
@@ -1042,7 +1138,15 @@ export function GrowthryxSite() {
           <ResultsFullPage onBook={() => scrollToBook()} />
         )}
 
-        {page === 'plans' && <BusinessPlansPage onBook={scrollToBook} />}
+        {page === 'plans' && <BusinessPlansPage onBook={scrollToBook} initialBlueprintId={activeBlueprintId} />}
+
+        {(page === 'blog' || page === 'blogPost') && (
+          <BlogPage
+            slug={activeBlogSlug}
+            onNavigate={(path) => applyPath(path, true)}
+            onBook={(interest) => scrollToBook(interest)}
+          />
+        )}
 
         {page === 'company' && (
           <CompanyFullPage onBook={() => scrollToBook()} onContact={() => go('contact')} />
@@ -1098,43 +1202,44 @@ export function GrowthryxSite() {
             <div className="gf-col">
               <h4>Products</h4>
               {SITE_CONFIG.products.map((p) => (
-                <button key={p.slug} type="button" onClick={() => openProductPage(p.slug)}>{p.name}</button>
+                <a key={p.slug} href={`/products/${p.slug}`} onClick={(e) => { e.preventDefault(); openProductPage(p.slug); }}>{p.name}</a>
               ))}
             </div>
 
             <div className="gf-col">
               <h4>Services</h4>
-              <button type="button" onClick={() => go('services')}>Website Designing</button>
-              <button type="button" onClick={() => go('services')}>WordPress Development</button>
-              <button type="button" onClick={() => go('services')}>Custom Software</button>
-              <button type="button" onClick={() => go('services')}>AI Automation &amp; CRM</button>
-              <button type="button" onClick={() => go('services')}>AI &amp; WhatsApp Agents</button>
-              <button type="button" onClick={() => go('services')}>Brand Planning</button>
+              <a href="/services" onClick={(e) => { e.preventDefault(); go('services'); }}>Website Designing</a>
+              <a href="/services" onClick={(e) => { e.preventDefault(); go('services'); }}>WordPress Development</a>
+              <a href="/services" onClick={(e) => { e.preventDefault(); go('services'); }}>Custom Software</a>
+              <a href="/services" onClick={(e) => { e.preventDefault(); go('services'); }}>AI Automation &amp; CRM</a>
+              <a href="/services" onClick={(e) => { e.preventDefault(); go('services'); }}>AI &amp; WhatsApp Agents</a>
+              <a href="/services" onClick={(e) => { e.preventDefault(); go('services'); }}>Brand Planning</a>
             </div>
 
             <div className="gf-col">
               <h4>Company</h4>
-              <button type="button" onClick={() => go('company')}>About Us</button>
-              <button type="button" onClick={() => go('plans')}>Business Plans</button>
-              <button type="button" onClick={() => go('workshop')}>Workshop</button>
-              <button type="button" onClick={() => go('results')}>Results</button>
-              <button type="button" onClick={() => go('contact')}>Contact &amp; Offices</button>
+              <a href="/company" onClick={(e) => { e.preventDefault(); go('company'); }}>About Us</a>
+              <a href="/solutions" onClick={(e) => { e.preventDefault(); go('plans'); }}>Business Plans</a>
+              <a href="/workshop" onClick={(e) => { e.preventDefault(); go('workshop'); }}>Workshop</a>
+              <a href="/blog" onClick={(e) => { e.preventDefault(); go('blog'); }}>Playbooks &amp; Blog</a>
+              <a href="/results" onClick={(e) => { e.preventDefault(); go('results'); }}>Results</a>
+              <a href="/contact" onClick={(e) => { e.preventDefault(); go('contact'); }}>Contact &amp; Offices</a>
             </div>
 
             <div className="gf-col">
               <h4>Legal &amp; Trust</h4>
-              <button type="button" onClick={() => go('privacy')}>Privacy Policy</button>
-              <button type="button" onClick={() => go('terms')}>Terms &amp; Conditions</button>
-              <button type="button" onClick={() => go('refund')}>Refund Policy</button>
-              <button type="button" onClick={() => go('cookies')}>Cookie Policy</button>
-              <button type="button" onClick={() => go('security')}>Security &amp; Compliance</button>
+              <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); go('privacy'); }}>Privacy Policy</a>
+              <a href="/terms-and-conditions" onClick={(e) => { e.preventDefault(); go('terms'); }}>Terms &amp; Conditions</a>
+              <a href="/refund-policy" onClick={(e) => { e.preventDefault(); go('refund'); }}>Refund Policy</a>
+              <a href="/cookie-policy" onClick={(e) => { e.preventDefault(); go('cookies'); }}>Cookie Policy</a>
+              <a href="/security" onClick={(e) => { e.preventDefault(); go('security'); }}>Security &amp; Compliance</a>
             </div>
           </div>
 
           <div className="gf-wordmark"><GrowthryxWordmark light giant /></div>
 
           <div className="gf-bot">
-            <span>© {new Date().getFullYear()} Growthryx · Founded by MR William (Est. 2006) · One World Trade Center, New York</span>
+            <span suppressHydrationWarning>© {new Date().getFullYear()} Growthryx · Founded by MR William (Est. 2006) · One World Trade Center, New York</span>
             <span>US · India · UK · UAE · Singapore · Australia · Canada · Germany</span>
           </div>
         </div>

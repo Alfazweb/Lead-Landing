@@ -1,4 +1,16 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "growthryx.com" }],
+      "destination": "https://www.growthryx.com/$1",
+      "permanent": true
+    },
+    { "source": "/about", "destination": "/company", "permanent": true },
+    { "source": "/business-plan", "destination": "/solutions", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -72,12 +72,12 @@ export const SITE_CONFIG = {
   },
 
   hero: {
-    headlineTop: 'Do You Want to',
-    headlineHighlight: 'Scale Your Business?',
+    headlineTop: 'Custom 24/7 AI Operating Systems',
+    headlineHighlight: 'Built Around Your Business Model.',
     subtitle:
-      'Stop being the bottleneck in your own company. Growthryx gives founders the proven systems, 2-day scaling workshops, and AI automation suite that turn referrals and manual hustle into predictable revenue.',
-    primaryCta: 'Book Your Scaling Call',
-    secondaryCta: 'Explore the 2-Day Workshop',
+      'Whether you run a growing small business or a multi-department enterprise, Growthryx engineers a custom AI workforce—combining VoxDesk AI, LeadClose AI, CoreSync OS, OpsTrack AI, and DealFlow CRM—so trained AI agents execute sales, support, and operations 24/7. Start with our 1-Day Business Kundli Diagnostic.',
+    primaryCta: 'Book Your 1-Day Business Kundli Call',
+    secondaryCta: 'Explore the 5-Engine AI OS',
   },
 
   products: [
@@ -409,11 +409,11 @@ export const SITE_CONFIG = {
   ],
 
   contrastPillars: [
-    { title: 'Stop Revenue Leakage', desc: 'Recover the 25%–35% monthly revenue lost to missed follow-ups, cold leads, and failed payments.' },
-    { title: 'Seconds, Not Days', desc: '60% of inquiries go cold after day 2. AI engages on WhatsApp and phone in under 10 seconds.' },
-    { title: 'AI Payment Recovery', desc: 'Dropped leads and failed checkouts receive polite automated AI calls to complete payment.' },
-    { title: 'Owner Freedom', desc: 'Receive crisp live sales and revenue updates straight on WhatsApp — zero constant firefighting.' },
-    { title: 'Protected Margins', desc: 'Scale sales, support, and operations capacity digitally without bloating payroll headcount.' },
+    { title: 'Small Business 24/7 AI Team', desc: 'Deploy AI receptionists, WhatsApp closers, and payment recovery callers without adding night shifts or headcount.' },
+    { title: 'Enterprise 5-Dept Custom OS', desc: 'Unify Marketing, Sales, Production, Operations, and HR with bi-directional SAP, Tally, Zoho, and Salesforce sync.' },
+    { title: '1-Day Business Kundli Audit', desc: 'Map operational leaks, handoff gaps, and 2x–10x bottlenecks before writing a single custom AI workflow.' },
+    { title: 'Always-On Revenue Recovery', desc: 'Instant Meta & Google lead capture, WhatsApp closing, Razorpay payment recovery, and AI no-show calls.' },
+    { title: '21-Year Engineering Legacy', desc: 'Est. 2006 at One World Trade Center, New York—delivering custom software, web, CRM, and AI automation worldwide.' },
   ],
 
   deepDiveTabs: [

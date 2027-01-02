@@ -251,7 +251,7 @@ export function BookingWidget({
             )}
 
             <div className="gx-cal-header">
-              <span>{monthLabel}</span>
+              <span suppressHydrationWarning>{monthLabel}</span>
               <div className="gx-cal-nav">
                 <button type="button" onClick={() => shiftMonth(-1)} aria-label="Previous month">
                   <ChevronLeft size={16} />
@@ -335,7 +335,7 @@ export function BookingWidget({
             <h4>Your call request is confirmed</h4>
             <p>
               Thank you, <strong>{firstName}</strong>. Our Growthryx team has reserved your slot for{' '}
-              <strong>
+              <strong suppressHydrationWarning>
                 {new Date(viewYear, viewMonth, selectedDay || today.getDate()).toLocaleDateString(
                   'en-IN',
                   { day: 'numeric', month: 'short', year: 'numeric' }

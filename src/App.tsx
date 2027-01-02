@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { GrowthryxSite } from './components/GrowthryxSite';
 import { SeoAgentConsole } from './components/SeoAgentConsole';
 
-export function App() {
+export function App({ initialPath }: { initialPath?: string }) {
   const [isSeoAdmin, setIsSeoAdmin] = useState(
     () => typeof window !== 'undefined' && window.location.hash === '#seo-admin',
   );
@@ -24,7 +24,7 @@ export function App() {
     );
   }
 
-  return <GrowthryxSite />;
+  return <GrowthryxSite initialPath={initialPath} />;
 }
 
 export default App;

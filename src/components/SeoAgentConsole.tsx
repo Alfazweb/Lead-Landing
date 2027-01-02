@@ -26,6 +26,13 @@ interface SeoConfig {
 
 const STORAGE_KEY = 'growthryx_seo_agent_config_v1';
 const AUTH_KEY = 'growthryx_seo_agent_session';
+
+export function useNoIndexWhenSeoAdmin() {
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="robots"]');
+    if (meta) meta.setAttribute('content', 'noindex, nofollow');
+  }, []);
+}
 // Client-side gate — replace with server-side auth before connecting live GSC OAuth credentials.
 const ADMIN_PASSCODE = 'growthryx-admin';
 
@@ -51,6 +58,7 @@ const DAILY_PLAYBOOK = [
 ];
 
 export function SeoAgentConsole({ onExit }: { onExit: () => void }) {
+  useNoIndexWhenSeoAdmin();
   const [authed, setAuthed] = useState<boolean>(() => sessionStorage.getItem(AUTH_KEY) === '1');
   const [user, setUser] = useState('william');
   const [pass, setPass] = useState('');

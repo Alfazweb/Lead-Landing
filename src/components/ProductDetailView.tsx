@@ -228,7 +228,7 @@ export function ProductDetailView({
                     boxShadow: `0 26px 56px -18px ${accent}99`,
                   }}
                 >
-                  <div className="bpm-brain-logo"><img src="/global-ai-ayurrishi-logo.jpg" alt="Growthryx" /></div>
+                  <div className="bpm-brain-logo"><img src="/images/growthryx-emblem.jpg" alt="Growthryx" /></div>
                   <strong className="bpm-brain-name">{product.name}</strong>
                   <span className="bpm-brain-sub">AI Engine</span>
                   <div className="bpm-live-pill"><span className="bp-live-dot" /> 0.4s LIVE</div>
