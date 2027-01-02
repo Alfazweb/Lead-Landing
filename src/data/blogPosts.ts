@@ -1,3 +1,5 @@
+import seoOverrides from '../../data/seo-overrides.json';
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -14,7 +16,7 @@ export interface BlogPost {
   ctaHref: string;
 }
 
-export const BLOG_POSTS: BlogPost[] = [
+export const BASE_BLOG_POSTS: BlogPost[] = [
   {
     slug: 'custom-ai-operating-system-for-business',
     title: 'Custom AI Operating System for Small Business & Enterprise: 24/7 AI Workforce Guide',
@@ -220,4 +222,14 @@ export const BLOG_POSTS: BlogPost[] = [
     ctaLabel: 'Explore OpsTrack AI',
     ctaHref: '/products/opstrack-ai',
   },
+];
+
+const EXTRA_POSTS: BlogPost[] = Array.isArray((seoOverrides as { dynamicPosts?: BlogPost[] }).dynamicPosts)
+  ? ((seoOverrides as { dynamicPosts?: BlogPost[] }).dynamicPosts || [])
+  : [];
+
+const seenSlugs = new Set(BASE_BLOG_POSTS.map((p) => p.slug));
+export const BLOG_POSTS: BlogPost[] = [
+  ...BASE_BLOG_POSTS,
+  ...EXTRA_POSTS.filter((p) => p && typeof p.slug === 'string' && !seenSlugs.has(p.slug)),
 ];

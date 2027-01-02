@@ -1,5 +1,15 @@
 import { SITE_CONFIG } from './siteConfig';
 import { BLOG_POSTS } from './blogPosts';
+import seoOverrides from '../../data/seo-overrides.json';
+
+interface SeoOverridesShape {
+  gscVerification?: string;
+  bingVerification?: string;
+  extraHomeFaqs?: { q: string; a: string }[];
+  routeMetaOverrides?: Record<string, { title?: string; description?: string }>;
+}
+
+const OVERRIDES = (seoOverrides || {}) as SeoOverridesShape;
 
 export interface SeoRouteMeta {
   path: string;
@@ -45,7 +55,7 @@ const BLUEPRINT_META: { id: string; name: string; industry: string }[] = [
   { id: 'stratagem-legal', name: 'Stratagem Legal Client Intake & Case Accountability AI', industry: 'Legal & B2B Services' },
 ];
 
-export const SEO_ROUTES: SeoRouteMeta[] = [
+const BASE_SEO_ROUTES: SeoRouteMeta[] = [
   {
     path: '/',
     title: 'Growthryx — Custom 24/7 AI Operating Systems for Business',
@@ -196,6 +206,16 @@ export const SEO_ROUTES: SeoRouteMeta[] = [
   },
 ];
 
+export const SEO_ROUTES: SeoRouteMeta[] = BASE_SEO_ROUTES.map((route) => {
+  const ov = OVERRIDES.routeMetaOverrides?.[route.path];
+  if (!ov) return route;
+  return {
+    ...route,
+    title: ov.title?.trim() || route.title,
+    description: ov.description?.trim() || route.description,
+  };
+});
+
 export function normalizePathname(raw: string): string {
   const clean = (raw || '/').split('?')[0].split('#')[0].replace(/\/+$/, '');
   return clean === '' ? '/' : clean;
@@ -283,34 +303,29 @@ export function buildJsonLd(meta: SeoRouteMeta): Record<string, unknown> {
   }
 
   if (meta.pageKey === 'home') {
+    const extraFaqs = Array.isArray(OVERRIDES.extraHomeFaqs) ? OVERRIDES.extraHomeFaqs : [];
+    const baseFaqs = [
+      {
+        q: 'How does Growthryx build a custom 24/7 AI operating system for my business?',
+        a: 'We begin with our 1-Day Business Kundli Diagnostic to map lead, sales, delivery, and team leaks, then wire VoxDesk AI, LeadClose AI, CoreSync OS, OpsTrack AI, and DealFlow CRM around your exact workflow in 7 to 14 days.',
+      },
+      {
+        q: 'Does Growthryx serve both small businesses and large enterprises?',
+        a: 'Yes. Small businesses deploy plug-and-play 24/7 AI receptionists, WhatsApp closers, and payment recovery, while enterprises connect all 5 departments with SAP, Tally, Zoho, and Salesforce.',
+      },
+      {
+        q: 'Do we need an internal technical team?',
+        a: 'No. Growthryx handles setup, integrations, testing, and ongoing monitoring end to end.',
+      },
+      ...extraFaqs,
+    ];
     graph.push({
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'How does Growthryx build a custom 24/7 AI operating system for my business?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'We begin with our 1-Day Business Kundli Diagnostic to map lead, sales, delivery, and team leaks, then wire VoxDesk AI, LeadClose AI, CoreSync OS, OpsTrack AI, and DealFlow CRM around your exact workflow in 7 to 14 days.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Does Growthryx serve both small businesses and large enterprises?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Small businesses deploy plug-and-play 24/7 AI receptionists, WhatsApp closers, and payment recovery, while enterprises connect all 5 departments with SAP, Tally, Zoho, and Salesforce.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Do we need an internal technical team?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. Growthryx handles setup, integrations, testing, and ongoing monitoring end to end.',
-          },
-        },
-      ],
+      mainEntity: baseFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
     });
   }
 
@@ -389,9 +404,18 @@ export function renderHeadTags(meta: SeoRouteMeta): string {
   const esc = (s: string) =>
     s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+  const gscMeta = OVERRIDES.gscVerification?.trim()
+    ? [`<meta name="google-site-verification" content="${esc(OVERRIDES.gscVerification.trim())}" />`]
+    : [];
+  const bingMeta = OVERRIDES.bingVerification?.trim()
+    ? [`<meta name="msvalidate.01" content="${esc(OVERRIDES.bingVerification.trim())}" />`]
+    : [];
+
   return [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
+    ...gscMeta,
+    ...bingMeta,
     `<meta name="robots" content="${robots}" />`,
     `<meta name="googlebot" content="${robots}" />`,
     `<link rel="canonical" href="${canonical}" />`,
