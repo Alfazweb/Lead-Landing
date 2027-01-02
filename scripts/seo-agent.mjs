@@ -287,13 +287,16 @@ async function main() {
     } else if (task.kind === 'post') {
       try {
         const parsed = extractJsonObject(aiRes.content);
+        const today = new Date().toISOString().slice(0, 10);
+        const addedToday = overrides.dynamicPosts.filter((p) => p.publishedAt === today).length;
         if (
           parsed?.slug &&
           parsed?.title &&
           parsed?.blufAnswer &&
           Array.isArray(parsed?.sections) &&
           parsed.sections.length >= 2 &&
-          overrides.dynamicPosts.length < 24
+          overrides.dynamicPosts.length < 24 &&
+          addedToday < 2
         ) {
           const cleanSlug = String(parsed.slug)
             .toLowerCase()
@@ -301,7 +304,6 @@ async function main() {
             .replace(/(^-|-$)/g, '');
           const exists = overrides.dynamicPosts.some((p) => p.slug === cleanSlug);
           if (cleanSlug && !exists) {
-            const today = new Date().toISOString().slice(0, 10);
             overrides.dynamicPosts.push({
               slug: cleanSlug,
               title: String(parsed.title).trim(),

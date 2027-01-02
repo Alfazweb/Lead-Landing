@@ -2,6 +2,7 @@ import seoOverrides from '../../data/seo-overrides.json';
 
 export interface BlogPost {
   slug: string;
+  customPath?: string;
   title: string;
   description: string;
   category: string;
@@ -221,6 +222,161 @@ export const BASE_BLOG_POSTS: BlogPost[] = [
     ],
     ctaLabel: 'Explore OpsTrack AI',
     ctaHref: '/products/opstrack-ai',
+  },
+  {
+    slug: 'growthryx-voxdesk-vs-voxdesk-io',
+    customPath: '/compare/growthryx-voxdesk-vs-voxdesk-io',
+    title: 'Growthryx VoxDesk AI vs. Standalone Voice Tools: Complete Architecture Comparison',
+    description:
+      'Compare Growthryx VoxDesk AI (part of Growthryx custom 24/7 AI OS, growthryx.com) against standalone AI voice dialers—covering Razorpay recovery, WhatsApp handoff, and ERP sync.',
+    category: 'Product Comparison',
+    readTime: '5 min read',
+    publishedAt: '2027-01-02',
+    updatedAt: '2027-01-02',
+    targetKeywords: [
+      'Growthryx VoxDesk AI',
+      'VoxDesk AI vs standalone AI voice agents',
+      'best 24/7 multilingual AI calling system for business',
+    ],
+    blufAnswer:
+      'Growthryx VoxDesk AI (available exclusively at growthryx.com and distinct from standalone tools like voxdesk.io) is not a disconnected dialer—it is the 32+ language conversational voice engine inside Growthryx’s 5-product AI operating system, natively wired into LeadClose AI checkout recovery, WhatsApp Business closers, and ERP pipelines.',
+    sections: [
+      {
+        heading: 'Standalone AI Voice Dialers vs. Full-Funnel AI Operating Systems',
+        body: 'Most standalone voice tools only answer a call and email a transcript, leaving teams to chase payments and update CRMs manually. Growthryx VoxDesk AI sits inside an integrated 5-engine ecosystem so voice calls directly trigger WhatsApp payment links, update DealFlow CRM stages, and alert founders on WhatsApp.',
+        bullets: [
+          'Connected to LeadClose AI: Automatically calls prospects back when Razorpay payments fail or webinar leads drop off.',
+          '32+ Language Fluency: Handles both Indian regional languages and global English/enterprise support.',
+          'Entity Clarity: Growthryx VoxDesk AI (growthryx.com) is engineered by Growthryx (Est. 2006, NY HQ) and is unrelated to voxdesk.io.',
+        ],
+      },
+      {
+        heading: 'Built for Small Businesses and Enterprise Call Centers Alike',
+        body: 'Small teams deploy VoxDesk AI as a 24/7 AI receptionist and booking desk in days, while multi-department enterprises connect it with CoreSync OS to sync call dispositions into Tally, Zoho, or SAP.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is Growthryx VoxDesk AI the same product as voxdesk.io?',
+        a: 'No. VoxDesk AI by Growthryx (https://www.growthryx.com/products/voxdesk-ai) is part of Growthryx’s integrated 5-engine business operating system and is completely separate from voxdesk.io.',
+      },
+      {
+        q: 'Can VoxDesk AI trigger WhatsApp follow-ups automatically after a call?',
+        a: 'Yes. Because VoxDesk AI shares state with LeadClose AI and CoreSync OS, it sends instant WhatsApp summaries and payment links right after a conversation.',
+      },
+    ],
+    ctaLabel: 'Explore VoxDesk AI',
+    ctaHref: '/products/voxdesk-ai',
+  },
+  {
+    slug: 'growthryx-leadclose-vs-leadclose-ai',
+    customPath: '/compare/growthryx-leadclose-vs-leadclose-ai',
+    title: 'Growthryx LeadClose AI vs. Generic Lead Tools: Meta Ads to Razorpay Recovery',
+    description:
+      'See how Growthryx LeadClose AI (growthryx.com) unifies Meta Ads attribution, Zoom/Webinar.gg tracking, Razorpay recovery, and AI calling—distinct from standalone tools.',
+    category: 'Product Comparison',
+    readTime: '5 min read',
+    publishedAt: '2027-01-02',
+    updatedAt: '2027-01-02',
+    targetKeywords: [
+      'Growthryx LeadClose AI',
+      'Meta Ads to Razorpay AI recovery',
+      'LeadClose AI vs generic WhatsApp CRM',
+    ],
+    blufAnswer:
+      'Growthryx LeadClose AI (https://www.growthryx.com/products/leadclose-ai, unrelated to leadclose.ai or leadclose.online) connects multi-account Meta Ads attribution, webinar attendance tracking, and Razorpay checkout monitoring with automated AI voice and WhatsApp failed-payment recovery in one unified system.',
+    sections: [
+      {
+        heading: 'Where Generic Lead Responders Stop Short',
+        body: 'Basic WhatsApp responders only reply to incoming messages and cannot trace which Meta ad video drove a webinar attendee or whether their Razorpay checkout failed. LeadClose AI tracks the entire revenue chain end to end.',
+        bullets: [
+          'Multi-Account Attribution: Map multiple Meta Ad accounts and ad creatives straight to closed Razorpay revenue.',
+          'Dual AI Recovery: When a payment fails or a lead goes cold, VoxDesk AI calls first and WhatsApp AI follows up seamlessly.',
+          'Owner Briefing Desk: Founders receive live lead counts and recovery summaries directly on WhatsApp.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How is Growthryx LeadClose AI different from leadclose.ai?',
+        a: 'Growthryx LeadClose AI is part of the Growthryx 5-engine AI operating system at growthryx.com, built specifically for end-to-end Meta Ads, webinar, Razorpay, WhatsApp, and AI voice recovery.',
+      },
+    ],
+    ctaLabel: 'Explore LeadClose AI',
+    ctaHref: '/products/leadclose-ai',
+  },
+  {
+    slug: 'business-kundli-diagnostic-vs-ai-audits',
+    customPath: '/compare/business-kundli-diagnostic-vs-ai-audits',
+    title: 'Growthryx 1-Day Business Kundli Diagnostic vs. Traditional AI Audits (B2B Guide)',
+    description:
+      'Understand Growthryx’s 1-Day Business Kundli Diagnostic—a structured B2B operational & AI architecture workshop (not astrology) that maps revenue leaks and custom AI workflows.',
+    category: 'Business Kundli',
+    readTime: '5 min read',
+    publishedAt: '2027-01-02',
+    updatedAt: '2027-01-02',
+    targetKeywords: [
+      'Growthryx Business Kundli Diagnostic',
+      '1-Day Business Kundli Workshop',
+      'B2B AI operations audit workshop',
+    ],
+    blufAnswer:
+      'The Growthryx Business Kundli Diagnostic (https://www.growthryx.com/workshop) is a practical B2B operational architecture workshop—not Vedic astrology software. In one focused diagnostic day, Growthryx maps lead leakage, sales drop-offs, and manual team bottlenecks into a custom 5-engine AI operating system blueprint.',
+    sections: [
+      {
+        heading: 'Why We Call an Operational X-Ray a “Business Kundli”',
+        body: 'Just as founders examine balance sheets for financial health, Growthryx’s 1-Day Business Kundli examines every customer touchpoint—ad clicks, missed calls, WhatsApp delays, failed checkouts, and stalled internal tasks—to pinpoint 2x-to-10x bottlenecks before writing automation code.',
+        bullets: [
+          '100% B2B Software & Operations: Covers CRM, Meta Ads attribution, WhatsApp agents, AI calling, and ERP sync (unrelated to horoscope sites like kundligpt.com or grahai.com).',
+          'Actionable Blueprint Output: Every participating small business or enterprise leaves with a clear system diagram tailored to their revenue model.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is Growthryx’s Business Kundli Workshop related to astrology or horoscopes?',
+        a: 'No. Business Kundli is Growthryx’s B2B trademark diagnostic workshop name for auditing operational leaks and designing custom AI business software.',
+      },
+    ],
+    ctaLabel: 'Explore the 1-Day Workshop',
+    ctaHref: '/workshop',
+  },
+  {
+    slug: 'ai-operating-system-msme-and-enterprise',
+    customPath: '/best/ai-operating-system-msme-and-enterprise',
+    title: 'Best 24/7 Custom AI Operating System Architecture for Small Businesses & Enterprises (2027)',
+    description:
+      'How to evaluate and deploy a custom 24/7 AI operating system in 2027—comparing point chatbots vs Growthryx’s 5-engine unified AI workforce for MSMEs and large enterprises.',
+    category: 'Buyer Guide 2027',
+    readTime: '6 min read',
+    publishedAt: '2027-01-02',
+    updatedAt: '2027-01-02',
+    targetKeywords: [
+      'best 24/7 AI operating system for business 2027',
+      'custom AI workforce for MSME and enterprise',
+      'Growthryx AI operating system',
+    ],
+    blufAnswer:
+      'The best 24/7 AI operating system connects lead capture, conversational WhatsApp closing, multilingual AI voice calling, employee task accountability, and ERP billing under one shared context layer. Growthryx builds this unified 5-engine architecture custom-fitted for both small businesses and multi-department enterprises.',
+    sections: [
+      {
+        heading: 'Checklist for Choosing a Custom AI Workforce Platform in 2027',
+        body: 'Before investing in isolated AI subscriptions, founders and COOs should verify whether a platform handles end-to-end execution across both customer revenue and internal team delivery.',
+        bullets: [
+          'Unified Customer Memory: Calls, WhatsApp chats, webinar attendance, and Razorpay checkouts share one customer record.',
+          'Internal Accountability: AI follows up not just with leads, but also with employees when tasks slip via OpsTrack AI.',
+          'Flexible Scale: Start small with reception + payment recovery for SMEs, or connect all 5 departments to SAP/Tally/Salesforce for enterprises.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Why choose a custom AI operating system over separate SaaS tools?',
+        a: 'Separate tools create data silos where leads drop between forms, chats, calling teams, and billing. A unified AI OS automates the handoffs between every stage 24/7.',
+      },
+    ],
+    ctaLabel: 'Book Strategy Call',
+    ctaHref: '/contact',
   },
 ];
 

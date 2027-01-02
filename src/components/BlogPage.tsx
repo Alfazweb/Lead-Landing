@@ -164,10 +164,10 @@ export function BlogPage({ slug, onNavigate, onBook }: BlogPageProps) {
                   </span>
                   <h2 style={{ fontSize: 19, lineHeight: 1.32, margin: '10px 0 8px', color: 'var(--ink)' }}>
                     <a
-                      href={`/blog/${post.slug}`}
+                      href={post.customPath || `/blog/${post.slug}`}
                       onClick={(e) => {
                         e.preventDefault();
-                        onNavigate(`/blog/${post.slug}`);
+                        onNavigate(post.customPath || `/blog/${post.slug}`);
                       }}
                       style={{ color: 'inherit', textDecoration: 'none' }}
                     >
@@ -179,10 +179,10 @@ export function BlogPage({ slug, onNavigate, onBook }: BlogPageProps) {
                   </p>
                 </div>
                 <a
-                  href={`/blog/${post.slug}`}
+                  href={post.customPath || `/blog/${post.slug}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate(`/blog/${post.slug}`);
+                    onNavigate(post.customPath || `/blog/${post.slug}`);
                   }}
                   className="soft-cta-link"
                   style={{ textDecoration: 'none', marginTop: 4 }}
