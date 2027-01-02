@@ -319,9 +319,9 @@ export function WorkshopFullPage({ onBook, onWatch }: { onBook: () => void; onWa
     <div className="ep-page">
       <section className="bp-hero">
         <div className="wrap bp-hero-row">
-          <h1 className="bp-title">Growthryx Executive Workshop</h1>
+          <h1 className="bp-title">Upcoming 1-Day Business Kundli Workshop</h1>
           <button type="button" className="pd-btn-white" onClick={onBook}>
-            Reserve Your Seat <ArrowRight size={15} />
+            Apply Free (Was ₹799) <ArrowRight size={15} />
           </button>
         </div>
       </section>
@@ -329,13 +329,13 @@ export function WorkshopFullPage({ onBook, onWatch }: { onBook: () => void; onWa
       <section className="band-white ep-band">
         <div className="wrap photo-split-2">
           <div>
-            <span className="sec-tag">▲ Live Implementation Brief</span>
-            <h2 className="sec-h2">Watch how 240+ companies turn inquiries into predictable revenue.</h2>
+            <span className="sec-tag">▲ Limited New Year Offer · Owners &amp; Founders Only</span>
+            <h2 className="sec-h2">Map your business bottlenecks — Free seat for verified Founders (Originally ₹799).</h2>
             <p className="sec-sub">
-              A focused, no-fluff executive walkthrough covering custom software architecture, lead-to-payment CRM attribution, AI voice recovery, and WhatsApp closing systems.
+              An upcoming 1-day live Business Kundli diagnostic session exclusively for business owners and founders. Leave with a custom 24/7 AI operating system blueprint covering lead attribution, AI voice recovery, and WhatsApp closing. Fill the form to reserve your seat—upcoming batch schedule is shared directly after verification.
             </p>
             <div className="ep-btn-row">
-              <button type="button" className="btn-cobalt" onClick={onBook}>Claim Workshop Seat <ArrowRight size={15} /></button>
+              <button type="button" className="btn-cobalt" onClick={onBook}>Claim Free Founder Pass <ArrowRight size={15} /></button>
               <button type="button" className="btn-outline" onClick={onWatch}><Play size={14} /> Watch 2-Min Brief</button>
             </div>
           </div>
